@@ -1,16 +1,18 @@
 # Shukr Quest
 
-A gamified study course on how the [Shukr](https://shukr-1467.roarai.app) app is built.
+A gamified study app that explains how the [Shukr](https://shukr-1467.roarai.app) app is built and what it takes to publish it on Google Play and the App Store.
 
-**Play:** https://akmalnimaladasa.github.io/shukr-quest/
+**Play / install:** https://akmalnimaladasa.github.io/shukr-quest/
+On Android, open the link in Chrome and tap **Install**. On iPhone, open it in Safari, tap **Share**, then **Add to Home Screen**.
 
-- 8 levels (big picture → tech stack → server → phone side → data walkthroughs → build & ship → PWA vs App Store → road to the stores)
-- Read the lesson, then beat a quiz with 3 hearts to unlock the next level (1–3 stars)
-- XP, combos, ranks, a daily streak and 10 badges
-- 47 glossary flashcards
-- A timed Final Boss exam that unlocks after all 8 levels
-
-Progress is saved in your browser (localStorage). Nothing is sent anywhere.
+## What's inside
+- 9 levels: big picture, tech stack, server, phone side, follow the data, build & ship, PWA vs App Store, road to the stores, **Launch Day** (the publishing checklist)
+- Lessons are split into bite-size swipeable cards
+- **Unlimited hearts**: wrong answers come back as "second chances" until you get them right. Stars rate how many you got right the first time
+- XP, combos (2× at 5, 3× at 10), 7 ranks with a rank-up celebration, a daily streak, a daily treasure chest, 14 badges
+- Sound effects, vibration and confetti (mute in the top bar)
+- Speed Round (60 seconds), the Final Boss exam (20 timed questions), and 47 glossary flashcards (swipe right if you knew it)
+- Installable PWA that works offline. Progress is saved on your device only
 
 ## Editing
-Lessons come from the study-guide markdown; quiz questions are in `questions.json` (the first answer is the correct one, shuffled at play time). Run `python3 build.py` to regenerate `index.html` from `template.html`.
+Lessons are in `lessons/*.md`; quiz questions are in `questions.json` (the first answer is the correct one, shuffled at play time). Run `python3 build.py` to regenerate `index.html` and `sw.js`, then push.
