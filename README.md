@@ -6,6 +6,7 @@ A gamified study app that explains how the [Shukr](https://shukr-1467.roarai.app
 On Android, open the link in Chrome and tap **Install**. On iPhone, open it in Safari, tap **Share**, then **Add to Home Screen**.
 
 ## What's inside
+- **v3 game layer:** pick a starter companion, hatch 8 collectable companions from eggs (Common → Legendary), each levels up with your XP and evolves twice; level quizzes are monster battles with HP bars, damage numbers and companion crits; endless **Monster Arena** (3 hearts, waves, coins, an egg every 5th wave); coins + Shop (eggs, XP potions, streak freezes, 7 hats); 3 rotating daily quests with a bonus egg; 7-day login calendar; daily spin wheel; loot drops; combo coin bursts; streak-at-risk warning. No real money anywhere.
 - 9 levels: big picture, tech stack, server, phone side, follow the data, build & ship, PWA vs App Store, road to the stores, **Launch Day** (the publishing checklist)
 - Lessons are 77 bite-size cards built for phones (step-by-step flows, side-by-side comparisons, tech lists). No tables or code blocks, so there's never any sideways scrolling. Swipe left or tap Next
 - Quick-check questions inside each lesson (+5 XP, try again until right)

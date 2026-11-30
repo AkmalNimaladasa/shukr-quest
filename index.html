@@ -143,6 +143,55 @@ html,body{overflow-x:clip;max-width:100vw}
 .mt.sel{border-color:var(--g);background:#3a2a0e}
 .mt.done{opacity:0;pointer-events:none;transform:scale(.8)}
 .mt.bad{border-color:var(--bad);animation:shake .35s}
+/* SQV3CSS pets, coins, battles */
+.chip.coin{color:#ffd34d}.chip.bump{animation:pulse .35s}
+svg.pet{width:64px;height:64px}svg.pet.big{width:150px;height:150px}
+.petm{align-items:center}.pface{position:relative;background:radial-gradient(circle,#3a2e5e,transparent 70%);padding:0;flex:none;animation:bob 2.4s ease-in-out infinite}
+.plv{position:absolute;bottom:-2px;left:50%;transform:translateX(-50%);background:var(--g);color:#1b1230;font-size:10px;font-weight:900;border-radius:8px;padding:0 6px;white-space:nowrap}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.evo{display:grid;place-items:center;margin:0 auto 6px}.evo.idle svg{animation:bob 2.4s ease-in-out infinite}
+.rays{position:relative;z-index:0}.rays::before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:repeating-conic-gradient(var(--rc) 0 10deg,transparent 10deg 30deg);opacity:.35;animation:spin 8s linear infinite;z-index:-1}
+@keyframes spin{to{transform:rotate(360deg)}}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.quick button{background:var(--s1);border:1px solid var(--b);border-radius:14px;padding:10px 4px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12.5px;font-weight:800;color:var(--t2)}
+.quick button svg{width:26px;height:26px;stroke:var(--t2)}.quick button.ready{border-color:var(--g);color:var(--g);box-shadow:0 0 0 3px #f5c45122}.quick button.ready svg{stroke:var(--g);animation:wiggle 1.4s infinite}
+.qs{padding:14px}.qsh{display:flex;gap:8px;align-items:center;margin-bottom:6px}.qsh svg{width:20px;height:20px;stroke:var(--a2)}
+.qrow{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--b)}
+.prog.sm{height:7px;margin:4px 0 2px}
+.qclaim{background:var(--s2);border-radius:10px;padding:8px 12px;font-weight:800;font-size:13px;color:var(--t2)}.qclaim.ready{background:linear-gradient(90deg,#f5c451,#ff8a5c);color:#2a1606;animation:pulse 1.2s infinite}
+.qdone svg{width:26px;height:26px;stroke:var(--ok)}
+.risk{display:flex;gap:10px;align-items:center;background:#3d1820;border:1px solid var(--bad);border-radius:14px;padding:10px 12px;margin-top:12px}.risk svg{width:28px;height:28px;stroke:var(--bad);flex:none;animation:wiggle 1.4s infinite}
+.cal{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.cd{background:var(--s2);border-radius:12px;padding:8px 4px;text-align:center;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--t2)}.cd svg{width:24px;height:24px;stroke:var(--g)}.cd b{color:var(--t);font-size:13px}
+.cd.got{opacity:.45}.cd.now{outline:2px solid var(--g);background:#3a2a0e;animation:pulse 1.2s infinite}
+.wheelw{position:relative;width:240px;height:240px;margin:10px auto 6px}
+.wheel{width:240px;height:240px;border-radius:50%;border:6px solid #fff3;position:relative;transition:transform 4s cubic-bezier(.12,.75,.15,1)}
+.wheel span{position:absolute;left:50%;top:50%;width:60px;margin:-10px 0 0 -30px;text-align:center;font-weight:900;font-size:14px;color:#fff;text-shadow:0 1px 3px #000a}
+.ptr{position:absolute;left:50%;top:-10px;margin-left:-12px;width:0;height:0;border:12px solid transparent;border-top:22px solid #fff;z-index:2;filter:drop-shadow(0 2px 3px #0008)}
+.egg{cursor:pointer;display:inline-block;transition:transform .2s}.egg.shake{animation:wiggle .5s}
+.starters{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.starters button{background:var(--s2);border:2px solid var(--b);border-radius:16px;padding:8px 4px;display:flex;flex-direction:column;align-items:center}.starters button:active{border-color:var(--g)}
+.coinbig{font-size:40px;font-weight:900;color:#ffd34d;display:flex;gap:8px;justify-content:center;align-items:center}.coinbig svg{width:38px;height:38px}
+.shopg{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.si{background:var(--s1);border:1px solid var(--b);border-radius:16px;padding:12px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:14px}
+.sii{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(135deg,#3a1d5e,#6b1f45)}.sii svg{width:32px;height:32px;stroke:var(--g)}
+.sb{margin-top:auto;background:var(--s2);border-radius:10px;padding:8px 12px;font-weight:800;display:flex;gap:4px;align-items:center;font-size:14px}.sb svg{width:16px;height:16px}.sb.buy{color:#ffd34d}.sb.poor{opacity:.5}.sb.on{background:var(--ok);color:#06281a}
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.pg{background:var(--s1);border:2px solid var(--b);border-radius:14px;padding:6px 2px;display:flex;flex-direction:column;align-items:center;font-size:12px}.pg svg.pet{width:56px;height:56px}.pg span{font-size:10px;font-weight:800;white-space:nowrap}.pg.act{border-color:var(--g)}
+.pg.lockd{opacity:.55}.qm{width:56px;height:56px;display:grid;place-items:center;font-size:30px;font-weight:900;color:var(--t2)}
+.bt{display:flex;align-items:center;justify-content:space-between;background:radial-gradient(ellipse at 50% 100%,#3a2e5e,transparent 70%);border-radius:18px;padding:4px 10px 0;margin-top:4px}
+.bt-pet svg{width:78px;height:78px}.bt-mon{position:relative}.bt-mon svg{width:96px;height:96px;animation:bob 1.8s ease-in-out infinite}
+.bt-vs{font-weight:900;color:var(--t2);font-size:13px;letter-spacing:2px}
+.bt-pet.atk{animation:atk .35s}.bt-pet.hurt{animation:shake .4s}@keyframes atk{50%{transform:translateX(60px) scale(1.1)}}
+.bt-mon.hit svg{animation:hit .35s}@keyframes hit{30%{transform:translateX(10px);filter:brightness(2.2)}}
+.bt-mon.dead svg{animation:die .6s forwards}@keyframes die{to{transform:scale(.2) rotate(90deg);opacity:0}}
+.card .bt-mon.dead svg{animation:none;opacity:.5;filter:grayscale(1)}
+.dmg{position:absolute;top:0;left:50%;transform:translateX(-50%);font-weight:900;color:#fff;font-size:20px;text-shadow:0 2px 6px #000;animation:fly 1s forwards;white-space:nowrap;pointer-events:none}.dmg.crit{color:#ffd34d;font-size:26px}
+.hpw{display:flex;gap:8px;align-items:center;font-size:13px;margin:4px 0 2px}.hpbar{flex:1;height:10px;background:var(--s2);border-radius:9px;overflow:hidden}.hpbar i{display:block;height:100%;background:linear-gradient(90deg,#ff5d6c,#ff8a5c);transition:width .4s}
+.hts{display:flex;gap:2px}.ht svg{width:22px;height:22px;fill:#ff5d6c;stroke:#ff5d6c}.ht.off svg{fill:none;stroke:var(--b)}
+.combo.hot{animation:pulse .6s infinite;color:#ff8a5c}
+.boost{display:inline-flex;gap:6px;align-items:center;background:#2a1a4a;color:#c18cff;border-radius:9px;padding:3px 10px;font-size:12px;font-weight:800}.boost svg{width:14px;height:14px}
+.arenac .bt-mon{display:inline-block}
+.tabs button{font-size:10.5px}
 </style>
 </head>
 <body>
@@ -177,16 +226,26 @@ var ICONS = {
  download:'<path d="M12 3v12M7 10l5 5 5-5M4 20h16"/>',
  chest:'<rect x="3" y="9" width="18" height="11" rx="2"/><path d="M3 13h18M5 9a7 5 0 0 1 14 0M11 13v3h2v-3"/>',
  timer:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>',
- share:'<path d="M12 3v13M7 8l5-5 5 5"/><path d="M5 12v8h14v-8"/>'
+ share:'<path d="M12 3v13M7 8l5-5 5 5"/><path d="M5 12v8h14v-8"/>',
+ coin:'<circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5h3.5a1.5 1.5 0 0 1 0 3h-2a1.5 1.5 0 0 0 0 3H15"/>',
+ egg:'<path d="M12 3c4 0 7 6 7 11a7 7 0 0 1-14 0c0-5 3-11 7-11z"/>',
+ flask:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M7 15h10"/>',
+ heart:'<path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/>',
+ hat:'<path d="M3 18h18M6 18l2-11 4 4 4-4 2 11"/>',
+ paw:'<circle cx="7" cy="10" r="2"/><circle cx="17" cy="10" r="2"/><circle cx="10" cy="5.5" r="2"/><circle cx="14" cy="5.5" r="2"/><path d="M12 12c-3 0-6 4-5 7 1 2 3 1 5 1s4 1 5-1c1-3-2-7-5-7z"/>',
+ sword:'<path d="M14 4h6v6L9 21l-3-3L17 7"/><path d="m4 14 6 6M3 21l3-3"/>',
+ wheel:'<circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/>'
 };
 function ic(n,st){return '<svg viewBox="0 0 24 24"'+(st?' style="'+st+'"':'')+'>'+(ICONS[n]||'')+'</svg>'}
 var KEY='shukrQuest.v1';
 var S=load();
-function load(){var d={xp:0,stars:{},read:{},badges:{},streak:0,lastDay:'',known:{},bossBest:0,speedBest:0,chestDay:'',muted:false,answered:0,correct:0,page:{},matchBest:0};try{var s=JSON.parse(localStorage.getItem(KEY));if(s){for(var k in d)if(!(k in s))s[k]=d[k];return s}}catch(e){}return d}
+function load(){var d={xp:0,stars:{},read:{},badges:{},streak:0,lastDay:'',known:{},bossBest:0,speedBest:0,chestDay:'',muted:false,answered:0,correct:0,page:{},matchBest:0,coins:0,pets:{},activePet:null,eggs:0,potion:0,freeze:0,boost:0,owned:{},wear:null,q:null,loginDay:'',loginIdx:0,loginClaimed:true,spinDay:'',arenaBest:0,crits:0};try{var s=JSON.parse(localStorage.getItem(KEY));if(s){for(var k in d)if(!(k in s))s[k]=d[k];return s}}catch(e){}return d}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function dstr(d){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
 function today(){return dstr(new Date())}
-function touchStreak(){var t=today();if(S.lastDay===t)return;var y=new Date();y.setDate(y.getDate()-1);S.streak=(S.lastDay===dstr(y))?S.streak+1:1;S.lastDay=t;save();if(S.streak>=3)badge('streak3');if(S.streak>=7)badge('streak7')}
+function pday(x){var a=String(x).split('-');return a.length===3?new Date(+a[0],a[1]-1,+a[2]):null}
+function gapDays(){var d=pday(S.lastDay);if(!d)return 99;var n=new Date();n.setHours(0,0,0,0);return Math.round((n-d)/864e5)}
+function touchStreak(){var t=today();if(S.lastDay===t)return;var g=gapDays();if(g===1)S.streak++;else if(g>1&&S.streak>0&&S.freeze>=g-1){S.freeze-=g-1;S.streak++;setTimeout(function(){toast('Streak freeze used: your '+S.streak+'-day streak is safe!')},400)}else S.streak=1;S.lastDay=t;save();if(S.streak>=3)badge('streak3');if(S.streak>=7)badge('streak7')}
 var RANKS=[[0,'Curious Beginner'],[100,'Code Explorer'],[250,'Stack Apprentice'],[450,'Architecture Student'],[700,'System Thinker'],[1000,'Launch Ready'],[1400,'Shukr Architect']];
 function rank(xp){var i=0;for(var j=0;j<RANKS.length;j++)if(xp>=RANKS[j][0])i=j;var nx=RANKS[i+1];return {name:RANKS[i][1],lvl:i+1,from:RANKS[i][0],to:nx?nx[0]:RANKS[i][0]}}
 var BADGES=[
@@ -204,7 +263,17 @@ var BADGES=[
  ['streak7','Week Warrior','Study 7 days in a row','trophy'],
  ['chest','Treasure Hunter','Open a daily chest','chest'],
  ['match','Perfect Pair','A Match-up with no mistakes','gem'],
- ['installed','At Home','Install the app on your phone','download']
+ ['installed','At Home','Install the app on your phone','download'],
+ ['hatch','Hatchling','Hatch your first egg','egg'],
+ ['evolve','Evolution','Evolve a companion','star'],
+ ['collect','Collector','Collect all 8 companions','paw'],
+ ['shopper','Big Spender','Buy something in the Shop','coin'],
+ ['spin','Lucky Spin','Spin the daily wheel','wheel'],
+ ['wave5','Arena Fighter','Reach Arena wave 5','sword'],
+ ['wave10','Arena Champion','Reach Arena wave 10','crown'],
+ ['crit','Critical Hit','Land a critical hit','bolt'],
+ ['combo20','Legendary Combo','20 right in a row','fire'],
+ ['quests3','Quest Master','Finish all 3 daily quests','flag']
 ];
 /* ---------- feedback: sound, haptics, confetti ---------- */
 var AC=null;
@@ -218,18 +287,119 @@ var TQ=[],tBusy=false;
 function toast(t){TQ.push(t);if(!tBusy)nextToast()}
 function nextToast(){var t=TQ.shift();if(!t){tBusy=false;return}tBusy=true;var d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(function(){d.remove();nextToast()},1800)}
 function badge(id){if(S.badges[id])return;S.badges[id]=1;save();var b=BADGES.find(function(x){return x[0]===id});if(b){toast('Badge unlocked: '+b[1]);sfx.coin()}}
-function addXP(n,el){var before=rank(S.xp).lvl;S.xp+=n;save();if(el){var r=el.getBoundingClientRect();var f=document.createElement('div');f.className='xpfly';f.textContent='+'+n+' XP';f.style.left=Math.max(10,r.left+r.width/2-34)+'px';f.style.top=r.top+'px';document.body.appendChild(f);setTimeout(function(){f.remove()},1000)}var after=rank(S.xp);if(after.lvl>before)setTimeout(function(){levelUp(after)},700)}
+function addXP(n,el){var before=rank(S.xp).lvl;S.xp+=n;save();petGain(n);if(el){var r=el.getBoundingClientRect();var f=document.createElement('div');f.className='xpfly';f.textContent='+'+n+' XP';f.style.left=Math.max(10,r.left+r.width/2-34)+'px';f.style.top=r.top+'px';document.body.appendChild(f);setTimeout(function(){f.remove()},1000)}var after=rank(S.xp);if(after.lvl>before)setTimeout(function(){levelUp(after)},700)}
 function levelUp(r){sfx.win();confetti(160);var d=document.createElement('div');d.className='lvlup';d.innerHTML='<div>'+ic('crown','width:80px;height:80px;stroke:#f5c451')+'<div class="muted">RANK UP</div><h1>'+r.name+'</h1><p class="muted">Level '+r.lvl+'</p><button class="btn gold">Keep going</button></div>';document.body.appendChild(d);d.querySelector('button').onclick=function(){d.remove()}}
 function passed(){return DATA.levels.filter(function(l){return S.stars[l.id]>0}).length}
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
 var app=document.getElementById('app');
 function hud(){var r=rank(S.xp);var pct=r.to>r.from?Math.round((S.xp-r.from)/(r.to-r.from)*100):100;
- return '<div class="hud"><span class="chip" style="color:var(--a2)">'+ic('fire')+S.streak+'</span><span class="chip" style="color:var(--g)">'+ic('bolt')+S.xp+'</span><span class="sp"></span><button class="chip" id="mute" aria-label="Sound">'+ic(S.muted?'mute':'sound')+'</button><span class="chip">Lv '+r.lvl+'</span></div>'+
+ return '<div class="hud"><span class="chip" style="color:var(--a2)">'+ic('fire')+S.streak+'</span><span class="chip" style="color:var(--g)">'+ic('bolt')+S.xp+'</span><button class="chip coin" data-go="shop">'+ic('coin')+'<span id="coinc">'+S.coins+'</span></button><span class="sp"></span><button class="chip" id="mute" aria-label="Sound">'+ic(S.muted?'mute':'sound')+'</button><span class="chip">Lv '+r.lvl+'</span></div>'+
  '<div class="muted" style="font-size:13px">'+r.name+(r.to>r.from?' · '+(r.to-S.xp)+' XP to next rank':' · top rank')+'</div><div class="lvlbar"><i style="width:'+pct+'%"></i></div>'}
 document.addEventListener('click',function(e){var m=e.target.closest('#mute');if(m){S.muted=!S.muted;save();m.innerHTML=ic(S.muted?'mute':'sound');if(!S.muted)sfx.tap();return}var g=e.target.closest('[data-go]');if(g){go(g.getAttribute('data-go'))}});
-function tabs(on){document.getElementById('tabs').innerHTML=[['home','Quest','home'],['cards','Flashcards','cards'],['badges','Trophies','trophy']].map(function(t){return '<button class="'+(on===t[0]?'on':'')+'" data-go="'+t[0]+'">'+ic(t[2])+t[1]+'</button>'}).join('')}
+function tabs(on){document.getElementById('tabs').innerHTML=[['home','Quest','home'],['pets','Pets','paw'],['arena','Arena','sword'],['shop','Shop','coin'],['badges','Trophies','trophy']].map(function(t){return '<button class="'+(on===t[0]?'on':'')+'" data-go="'+t[0]+'">'+ic(t[2])+t[1]+'</button>'}).join('')}
 var stopTimers=[];function clearTimers(){stopTimers.forEach(clearInterval);stopTimers=[]}
-function go(v,arg){clearTimers();document.querySelectorAll('.lvlup,.sheet').forEach(function(x){x.remove()});window.scrollTo(0,0);({home:home,cards:cards,badges:badges,lesson:lesson,quiz:quiz,boss:boss,speed:speed,match:match})[v](arg)}
+var curView='home';function homeLater(ms){setTimeout(function(){if(curView==='home'&&!document.querySelector('.lvlup,.sheet'))home()},ms)}
+function go(v,arg){curView=v;clearTimers();document.querySelectorAll('.lvlup,.sheet').forEach(function(x){x.remove()});window.scrollTo(0,0);({home:home,cards:cards,badges:badges,lesson:lesson,quiz:quiz,boss:boss,speed:speed,match:match,pets:pets,shop:shop,arena:arena,arenaRun:arenaRun})[v](arg)}
+/* ---------- v3: pets, coins, battles, quests, arena ---------- */
+var PETS=[['nur','Nur','#f5c451','#ff8a5c','owl','Common'],['miski','Miski','#8fc3ff','#5b7cfa','cat','Common'],['tamr','Tamr','#d39a5c','#8a5426','bunny','Common'],['zahra','Zahra','#ff8fb1','#f04e6a','fox','Rare'],['bahr','Bahr','#3ecf8e','#1f8f9a','blob','Rare'],['qamar','Qamar','#e4dfff','#8f7cff','owl','Epic'],['najm','Najm','#ffe27a','#f5a623','dragon','Epic'],['falak','Falak','#b06cff','#f107a3','dragon','Legendary']];
+var RARW={Common:60,Rare:28,Epic:10,Legendary:2},RARC={Common:'#b9add8',Rare:'#8fc3ff',Epic:'#c18cff',Legendary:'#f5c451'};
+function petById(id){return PETS.find(function(p){return p[0]===id})}
+function petLvl(id){var x=(S.pets[id]||{}).xp||0;return Math.floor(Math.sqrt(x/15))+1}
+function petStage(id){var l=petLvl(id);return l>=12?3:l>=5?2:1}
+function petSVG(id,stage,hat,cls){var p=petById(id)||PETS[0],c=p[2],c2=p[3],k=p[4],s='',r=26+stage*2;
+ if(stage===3)s+='<circle cx="50" cy="58" r="44" fill="'+c+'" opacity=".18"/>';
+ if(k==='cat')s+='<path d="M24 40 30 14 44 32Z M76 40 70 14 56 32Z" fill="'+c2+'"/>';
+ if(k==='fox')s+='<path d="M22 44 26 8 46 30Z M78 44 74 8 54 30Z" fill="'+c2+'"/><path d="M28 36 29 18 40 30Z M72 36 71 18 60 30Z" fill="#fff" opacity=".6"/>';
+ if(k==='bunny')s+='<ellipse cx="38" cy="18" rx="7" ry="20" fill="'+c2+'"/><ellipse cx="62" cy="18" rx="7" ry="20" fill="'+c2+'"/><ellipse cx="38" cy="20" rx="3" ry="13" fill="#ffc4d6"/><ellipse cx="62" cy="20" rx="3" ry="13" fill="#ffc4d6"/>';
+ if(k==='owl')s+='<path d="M28 38 30 22 42 32Z M72 38 70 22 58 32Z" fill="'+c2+'"/><ellipse cx="22" cy="64" rx="8" ry="16" fill="'+c2+'"/><ellipse cx="78" cy="64" rx="8" ry="16" fill="'+c2+'"/>';
+ if(k==='dragon')s+='<path d="M14 56 2 40 20 46Z M86 56 98 40 80 46Z" fill="'+c2+'"/><path d="M34 34 30 12 42 30Z M66 34 70 12 58 30Z" fill="#fff4c2"/>';
+ if(k==='blob')s+='<circle cx="50" cy="26" r="6" fill="'+c2+'"/><path d="M50 30v8" stroke="'+c2+'" stroke-width="3"/>';
+ s+='<ellipse cx="50" cy="60" rx="'+r+'" ry="'+(r-2)+'" fill="'+c+'"/><ellipse cx="50" cy="70" rx="'+(r-10)+'" ry="'+(r-14)+'" fill="#fff" opacity=".35"/>';
+ s+='<circle cx="40" cy="55" r="8" fill="#fff"/><circle cx="60" cy="55" r="8" fill="#fff"/><circle cx="41" cy="56" r="4.5" fill="#1b1230"/><circle cx="61" cy="56" r="4.5" fill="#1b1230"/><circle cx="43" cy="54" r="1.6" fill="#fff"/><circle cx="63" cy="54" r="1.6" fill="#fff"/>';
+ s+=k==='owl'?'<path d="M46 63 50 69 54 63Z" fill="#ff8a5c"/>':'<path d="M44 66q6 6 12 0" stroke="#1b1230" stroke-width="2.5" fill="none" stroke-linecap="round"/>';
+ if(stage>=2)s+='<ellipse cx="32" cy="65" rx="5" ry="3" fill="#ff6b8b" opacity=".55"/><ellipse cx="68" cy="65" rx="5" ry="3" fill="#ff6b8b" opacity=".55"/>';
+ if(stage===3)s+='<path d="M14 24l2 5 5 2-5 2-2 5-2-5-5-2 5-2z M86 16l2 4 4 2-4 2-2 4-2-4-4-2 4-2z" fill="#fff"/>';
+ var H={crown:'<path d="M34 34 32 18 41 26 50 14 59 26 68 18 66 34Z" fill="#f5c451"/><circle cx="50" cy="24" r="2.5" fill="#f04e6a"/>',wizard:'<path d="M32 36 50 0 68 36Z" fill="#5b3cc4"/><circle cx="52" cy="18" r="2.5" fill="#f5c451"/><circle cx="45" cy="28" r="2" fill="#f5c451"/>',cap:'<path d="M30 38q20-22 40 0Z" fill="#f04e6a"/><path d="M60 36h22v4H60z" fill="#a3283f"/>',bow:'<path d="M50 36 36 28v16Z M50 36 64 28v16Z" fill="#ff5d8f"/><circle cx="50" cy="36" r="4" fill="#ff8fb1"/>',phones:'<path d="M24 56q0-32 26-32t26 32" stroke="#2a2048" stroke-width="5" fill="none"/><rect x="18" y="50" width="10" height="16" rx="4" fill="#3ecf8e"/><rect x="72" y="50" width="10" height="16" rx="4" fill="#3ecf8e"/>',scarf:'<path d="M28 76q22 10 44 0v8q-22 10-44 0Z" fill="#3ecf8e"/><path d="M62 82h8v14h-8z" fill="#2fa36f"/>',glasses:'<circle cx="40" cy="55" r="10" fill="none" stroke="#1b1230" stroke-width="3"/><circle cx="60" cy="55" r="10" fill="none" stroke="#1b1230" stroke-width="3"/><path d="M50 55h0" stroke="#1b1230" stroke-width="3"/>'};
+ if(hat&&H[hat])s+=H[hat];
+ return '<svg class="pet '+(cls||'')+'" viewBox="0 0 100 100" style="stroke:none">'+s+'</svg>'}
+var MONS=[['Bug Gremlin','#7bd88f'],['Stack Slime','#8fc3ff'],['Server Ogre','#c98a4b'],['Glitch Imp','#ff8fb1'],['Data Hydra','#3ecf8e'],['Build Golem','#f5a623'],['Store Wraith','#c18cff'],['Review Troll','#ff6b6b'],['Launch Titan','#ffd34d'],['The Architect','#f107a3']];
+function monsterSVG(i){var m=MONS[i%MONS.length],c=m[1],s='',e=(i%3)+1;
+ s+='<path d="M50 14c22 0 38 18 38 42 0 20-12 34-38 34S12 76 12 56c0-24 16-42 38-42z" fill="'+c+'"/>';
+ for(var h=0;h<(i%4)+1;h++){var x=24+h*(52/Math.max(1,(i%4)));s+='<path d="M'+(x-6)+' 26 '+x+' '+(4+h%2*6)+' '+(x+6)+' 26Z" fill="#fff" opacity=".85"/>'}
+ for(var j=0;j<e;j++){var ex=50+(j-(e-1)/2)*20;s+='<circle cx="'+ex+'" cy="46" r="8" fill="#fff"/><circle cx="'+ex+'" cy="48" r="4" fill="#1b1230"/><path d="M'+(ex-9)+' 34 '+(ex+9)+' 39" stroke="#1b1230" stroke-width="3" stroke-linecap="round"/>'}
+ s+='<path d="M30 66q20 14 40 0" fill="#1b1230"/><path d="M36 67l4 6 4-5 4 6 4-6 4 5 4-6" fill="#fff"/>';
+ if(i===9)s+='<path d="M30 18 34 2 42 12 50 0 58 12 66 2 70 18Z" fill="#f5c451"/>';
+ return '<svg viewBox="0 0 100 100" style="stroke:none">'+s+'</svg>'}
+/* coins & rewards */
+function floatAt(el,txt,col){var r=el?el.getBoundingClientRect():{left:innerWidth/2-30,top:innerHeight/2,width:60};var f=document.createElement('div');f.className='xpfly';f.textContent=txt;if(col)f.style.color=col;f.style.left=Math.max(10,r.left+r.width/2-30+(Math.random()*30-15))+'px';f.style.top=(r.top+10)+'px';document.body.appendChild(f);setTimeout(function(){f.remove()},1000)}
+function addCoins(n,el){S.coins+=n;save();if(el)floatAt(el,'+'+n+' coins','#ffd34d');var c=document.getElementById('coinc');if(c){c.textContent=S.coins;c.parentNode.classList.remove('bump');void c.offsetWidth;c.parentNode.classList.add('bump')}}
+function petGain(n){var id=S.activePet;if(!id)return;var st=petStage(id),lv=petLvl(id);S.pets[id].xp+=n;save();var lv2=petLvl(id);if(petStage(id)>st){badge('evolve');setTimeout(function(){evolveFx(id)},900)}else if(lv2>lv)setTimeout(function(){toast(petById(id)[1]+' reached level '+lv2+'!')},300)}
+function evolveFx(id){sfx.win();confetti(200);var d=document.createElement('div');d.className='lvlup';d.innerHTML='<div><div class="evo">'+petSVG(id,petStage(id),S.wear,'big')+'</div><div class="muted">EVOLUTION</div><h1>'+petById(id)[1]+' evolved!</h1><p class="muted">Stage '+petStage(id)+' of 3 · Level '+petLvl(id)+'</p><button class="btn gold">Amazing</button></div>';document.body.appendChild(d);d.querySelector('button').onclick=function(){d.remove()}}
+function grant(kind,n,el){if(kind==='coins')addCoins(n,el);else if(kind==='xp')addXP(n,el);else{S[kind]=(S[kind]||0)+n;save();if(el)floatAt(el,'+'+n+' '+ITEMN[kind],'#c18cff')}}
+var ITEMN={eggs:'egg',potion:'XP potion',freeze:'streak freeze'};
+function rewardTxt(r){return r[0]==='coins'?r[1]+' coins':r[0]==='xp'?r[1]+' XP':r[1]+' '+ITEMN[r[0]]+(r[1]>1?'s':'')}
+function critChance(){return S.activePet?0.08+petStage(S.activePet)*0.04:0.05}
+function lootRoll(el){if(Math.random()<0.1){var n=5+Math.floor(Math.random()*21);addCoins(n,el);toast('Loot drop! +'+n+' coins');sfx.coin()}}
+/* daily quests */
+var QPOOL=[['r10','Answer 10 right','right',10,30],['r25','Answer 25 right','right',25,60],['c5','Hit a 5-answer combo','combo',1,40],['lv','Win a level battle','level',1,40],['m1','Play Match-up','match',1,30],['sp','Play a Speed Round','speed',1,30],['ch','Open the daily chest','chest',1,20],['fc','Know 5 flashcards','card',5,30],['k3','Defeat 3 Arena monsters','kill',3,50],['wh','Spin the wheel','spin',1,15]];
+function seeded(str){var h=2166136261;for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return function(){h^=h<<13;h^=h>>>17;h^=h<<5;return ((h>>>0)%10000)/10000}}
+function quests(){var t=today();if(!S.q||S.q.day!==t){var rnd=seeded(t),pool=QPOOL.filter(function(q){return !(q[2]==='card'&&Object.keys(S.known).length>=DATA.glossary.length)}),pickd=[];while(pickd.length<3&&pool.length){pickd.push(pool.splice(Math.floor(rnd()*pool.length),1)[0][0])}S.q={day:t,list:pickd.map(function(id){return {id:id,n:0,c:0}}),bonus:0};save()}return S.q}
+function qDef(id){return QPOOL.find(function(q){return q[0]===id})}
+function qEv(type,n){var Q=quests(),hit=false;Q.list.forEach(function(x){var d=qDef(x.id);if(d[2]===type&&x.n<d[3]){x.n=Math.min(d[3],x.n+(n||1));if(x.n>=d[3]){hit=true;toast('Quest complete: '+d[1]+'! Claim it on the map')}}});save();if(hit)sfx.coin()}
+function questsHTML(){var Q=quests(),all=Q.list.every(function(x){return x.c});return '<div class="card qs"><div class="qsh">'+ic('flag')+'<b style="flex:1">Daily quests</b><span class="muted" style="font-size:12px">New in '+untilMidnight()+'</span></div>'+Q.list.map(function(x,k){var d=qDef(x.id),full=x.n>=d[3];return '<div class="qrow"><div style="flex:1"><div style="font-size:14.5px;font-weight:700">'+d[1]+'</div><div class="prog sm"><i style="width:'+(x.n/d[3]*100)+'%"></i></div><span class="muted" style="font-size:12px">'+x.n+' / '+d[3]+' · '+d[4]+' coins</span></div>'+(x.c?'<span class="qdone">'+ic('check')+'</span>':'<button class="qclaim'+(full?' ready':'')+'" data-qc="'+k+'"'+(full?'':' disabled')+'>Claim</button>')+'</div>'}).join('')+(all&&!Q.bonus?'<button class="btn gold" id="qbonus">All 3 done: open bonus egg!</button>':Q.bonus?'<div class="muted center" style="font-size:13px;margin-top:8px">All quests done today. New ones at midnight.</div>':'<div class="muted" style="font-size:12px;margin-top:6px">Finish all 3 for a bonus egg</div>')+'</div>'}
+function untilMidnight(){var n=new Date(),m=new Date(n);m.setHours(24,0,0,0);var s=Math.floor((m-n)/1000);return Math.floor(s/3600)+'h '+Math.floor(s%3600/60)+'m'}
+/* 7-day login calendar */
+var LOGIN=[['coins',20],['coins',30],['potion',1],['coins',50],['freeze',1],['coins',80],['eggs',1]];
+function loginCheck(){var t=today();if(S.loginDay===t)return false;var y=new Date();y.setDate(y.getDate()-1);S.loginIdx=S.loginDay===dstr(y)?(S.loginIdx+1)%7:0;S.loginDay=t;S.loginClaimed=false;save();return true}
+function loginSheet(){var sh=document.createElement('div');sh.className='sheet';sh.innerHTML='<div><h2 style="margin-top:0">Daily reward</h2><p class="muted" style="margin-top:0">Come back every day. Day 7 is an egg! Miss a day and it starts again.</p><div class="cal">'+LOGIN.map(function(r,i){return '<div class="cd'+(i<S.loginIdx?' got':'')+(i===S.loginIdx?' now':'')+'"><span>Day '+(i+1)+'</span>'+ic(r[0]==='coins'?'coin':r[0]==='eggs'?'egg':r[0]==='potion'?'flask':'gem')+'<b>'+(r[0]==='coins'?r[1]:ITEMN[r[0]].split(' ').pop())+'</b></div>'}).join('')+'</div><button class="btn gold" id="lclaim">Claim day '+(S.loginIdx+1)+': '+rewardTxt(LOGIN[S.loginIdx])+'</button></div>';document.body.appendChild(sh);
+ document.getElementById('lclaim').onclick=function(e){if(S.loginClaimed){sh.remove();return}S.loginClaimed=true;var r=LOGIN[S.loginIdx];grant(r[0],r[1],e.target);sfx.win();confetti(80);setTimeout(function(){sh.remove();if(curView==='home')home()},700)}}
+/* daily spin */
+var WHEEL=[['coins',10,22],['coins',25,18],['xp',40,16],['coins',15,18],['potion',1,9],['coins',50,9],['eggs',1,3],['coins',100,5]];
+var WCOL=['#f04e6a','#7b2ff7','#2a9df4','#ff8a5c','#3ecf8e','#c18cff','#f5c451','#e0384f'];
+function spinSheet(){var sh=document.createElement('div');sh.className='sheet';var grad=WHEEL.map(function(w,i){return WCOL[i]+' '+(i*45)+'deg '+((i+1)*45)+'deg'}).join(',');
+ sh.innerHTML='<div class="center"><h2 style="margin-top:0">Daily spin</h2><div class="wheelw"><div class="ptr"></div><div class="wheel" id="wh" style="background:conic-gradient('+grad+')">'+WHEEL.map(function(w,i){return '<span style="transform:rotate('+(i*45+22.5)+'deg) translateY(-92px) rotate(90deg)">'+(w[0]==='coins'?w[1]:w[0]==='xp'?w[1]+'XP':w[0]==='eggs'?'EGG':'2x')+'</span>'}).join('')+'</div></div>'+(S.spinDay===today()?'<p class="muted">Already spun today. Next spin in '+untilMidnight()+'</p><button class="btn alt" id="spx">Close</button>':'<button class="btn gold" id="spgo">Spin!</button>')+'</div>';document.body.appendChild(sh);
+ sh.onclick=function(e){if(e.target===sh||e.target.id==='spx')sh.remove()};
+ var g=document.getElementById('spgo');if(g)g.onclick=function(){if(S.spinDay===today())return;S.spinDay=today();save();g.disabled=true;var tot=0;WHEEL.forEach(function(w){tot+=w[2]});var r=Math.random()*tot,idx=0;for(;idx<WHEEL.length;idx++){r-=WHEEL[idx][2];if(r<0)break}idx=Math.min(idx,WHEEL.length-1);
+  var deg=360*6+(360-(idx*45+22.5))+(Math.random()*24-12);var wh=document.getElementById('wh');wh.style.transform='rotate('+deg+'deg)';var tk=0,tki=setInterval(function(){tone([800+(tk++%2)*200],0.02,'square');if(tk>26)clearInterval(tki)},120);
+  setTimeout(function(){var w=WHEEL[idx];grant(w[0],w[1],g);sfx.win();confetti(110);toast('You won '+rewardTxt(w)+'!');badge('spin');qEv('spin');g.outerHTML='<button class="btn alt" id="spx">Nice!</button>'},4200)}}
+/* eggs & hatching */
+function rollPet(){var tot=0,k;for(k in RARW)tot+=RARW[k];var r=Math.random()*tot,rar='Common';for(k in RARW){r-=RARW[k];if(r<0){rar=k;break}}var opts=PETS.filter(function(p){return p[5]===rar});return opts[Math.floor(Math.random()*opts.length)]}
+function hatch(after){if(S.eggs<1){toast('No eggs yet. Win battles, finish quests or buy one in the Shop.');return}S.eggs--;save();var p=rollPet(),dup=!!S.pets[p[0]];
+ var d=document.createElement('div');d.className='lvlup';d.innerHTML='<div><div class="egg shake" id="eg">'+eggSVG()+'</div><div class="muted" id="egt">Tap the egg!</div></div>';document.body.appendChild(d);var taps=0,eg=document.getElementById('eg');
+ eg.onclick=function(){taps++;sfx.tap();buzz(20);eg.classList.remove('shake');void eg.offsetWidth;eg.classList.add('shake');eg.style.transform='scale('+(1+taps*0.08)+')';if(taps<3){document.getElementById('egt').textContent=(3-taps)+' more...';return}
+  eg.onclick=null;if(dup)S.pets[p[0]].xp+=150;else S.pets[p[0]]={xp:0};if(!S.activePet)S.activePet=p[0];save();badge('hatch');if(Object.keys(S.pets).length>=PETS.length)badge('collect');sfx.win();confetti(p[5]==='Legendary'?300:p[5]==='Epic'?220:140);
+  d.firstChild.innerHTML='<div class="evo rays" style="--rc:'+RARC[p[5]]+'">'+petSVG(p[0],petStage(p[0]),null,'big')+'</div><div style="color:'+RARC[p[5]]+';font-weight:900;letter-spacing:2px">'+p[5].toUpperCase()+'</div><h1>'+p[1]+'</h1><p class="muted">'+(dup?'Already in your team, so it gave '+p[1]+' +150 pet XP.':'New friend! '+Object.keys(S.pets).length+' / '+PETS.length+' collected')+'</p>'+(dup?'':'<button class="btn" id="eq">Make active</button>')+'<button class="btn gold" id="ok2">'+(S.eggs?'Hatch another ('+S.eggs+')':'Yay!')+'</button>';
+  var eq=document.getElementById('eq');if(eq)eq.onclick=function(){S.activePet=p[0];save();d.remove();(after||home)()};
+  document.getElementById('ok2').onclick=function(){d.remove();if(S.eggs)hatch(after);else (after||home)()}}}
+function eggSVG(){return '<svg viewBox="0 0 100 120" style="stroke:none;width:140px;height:170px"><ellipse cx="50" cy="66" rx="38" ry="48" fill="#fff4dc"/><path d="M14 60q12-10 24 0t24 0 24 0" stroke="#f5c451" stroke-width="6" fill="none"/><circle cx="34" cy="84" r="6" fill="#ff8fb1"/><circle cx="66" cy="40" r="5" fill="#8fc3ff"/><circle cx="62" cy="90" r="4" fill="#c18cff"/></svg>'}
+function starterPick(){var d=document.createElement('div');d.className='lvlup';var opts=['nur','miski','tamr'];d.innerHTML='<div><div class="muted">WELCOME TO SHUKR QUEST</div><h1 style="font-size:26px">Pick your companion</h1><p class="muted">They battle with you, level up as you learn, and evolve twice.</p><div class="starters">'+opts.map(function(id){return '<button data-st="'+id+'">'+petSVG(id,1)+'<b>'+petById(id)[1]+'</b></button>'}).join('')+'</div></div>';document.body.appendChild(d);
+ d.querySelectorAll('[data-st]').forEach(function(b){b.onclick=function(){var id=b.getAttribute('data-st');S.pets[id]={xp:0};S.activePet=id;S.coins+=50;save();sfx.win();confetti(150);d.remove();toast(petById(id)[1]+' joined you! +50 coins to start');home()}})}
+/* shop */
+var SHOP=[['eggs','Mystery egg',200,'egg','Hatch a random companion'],['potion','XP potion',100,'flask','Double XP for your next 10 right answers'],['freeze','Streak freeze',80,'gem','Saves your streak if you miss a day'],['h_cap','Cap',120,'hat',''],['h_bow','Bow',100,'hat',''],['h_glasses','Smart glasses',150,'hat',''],['h_scarf','Scarf',150,'hat',''],['h_phones','Headphones',180,'hat',''],['h_wizard','Wizard hat',250,'hat',''],['h_crown','Crown',400,'hat','']];
+function shop(){tabs('shop');var p=S.activePet;var h=hud()+'<h1>Shop</h1><div class="muted">Spend coins you earn by playing. No real money, ever.</div><div class="card center" style="margin-top:12px"><div class="coinbig">'+ic('coin')+S.coins+'</div><div class="muted" style="font-size:13px">Eggs '+S.eggs+' · Potions '+S.potion+' · Freezes '+S.freeze+(S.boost?' · Boost active: '+S.boost+' answers':'')+'</div></div><h2>Items</h2><div class="shopg">';
+ SHOP.forEach(function(it){var hat=it[3]==='hat',key=it[0].replace('h_',''),own=hat&&S.owned[key],worn=hat&&S.wear===key;
+  h+='<div class="si">'+(hat?'<div class="sip">'+(p?petSVG(p,petStage(p),key):'')+'</div>':'<div class="sii">'+ic(it[3])+'</div>')+'<b>'+it[1]+'</b>'+(it[4]?'<div class="muted" style="font-size:12px">'+it[4]+'</div>':'')+(own?'<button class="sb'+(worn?' on':'')+'" data-wear="'+key+'">'+(worn?'Wearing':'Wear')+'</button>':'<button class="sb buy'+(S.coins>=it[2]?'':' poor')+'" data-buy="'+it[0]+'">'+ic('coin')+it[2]+'</button>')+'</div>'});
+ h+='</div>'+(S.potion?'<button class="btn" id="usepot">Drink an XP potion ('+S.potion+')</button>':'');app.innerHTML=h;
+ app.querySelectorAll('[data-buy]').forEach(function(b){b.onclick=function(){var it=SHOP.find(function(x){return x[0]===b.getAttribute('data-buy')});if(S.coins<it[2]){sfx.bad();toast('Need '+(it[2]-S.coins)+' more coins. Win battles to earn them!');return}S.coins-=it[2];if(it[3]==='hat'){var k=it[0].replace('h_','');S.owned[k]=1;S.wear=k}else S[it[0]]=(S[it[0]]||0)+1;save();sfx.coin();confetti(60);badge('shopper');toast('Bought: '+it[1]);if(it[0]==='eggs')hatch(shop);else shop()}});
+ app.querySelectorAll('[data-wear]').forEach(function(b){b.onclick=function(){var k=b.getAttribute('data-wear');S.wear=S.wear===k?null:k;save();sfx.tap();shop()}});
+ var up=document.getElementById('usepot');if(up)up.onclick=function(){S.potion--;S.boost=(S.boost||0)+10;save();sfx.win();toast('Double XP for your next '+S.boost+' right answers!');shop()}}
+/* pets page */
+function pets(){tabs('pets');var a=S.activePet;if(!a){starterPick();return}var lv=petLvl(a),x=S.pets[a].xp,from=15*(lv-1)*(lv-1),to=15*lv*lv,st=petStage(a),nextEvo=st===1?5:st===2?12:0;
+ var h=hud()+'<div class="card center petc"><div class="evo idle">'+petSVG(a,st,S.wear,'big')+'</div><h1>'+petById(a)[1]+'</h1><div style="color:'+RARC[petById(a)[5]]+';font-weight:800;font-size:13px">'+petById(a)[5]+' · Level '+lv+' · Stage '+st+'/3</div><div class="lvlbar" style="margin:10px 0 4px"><i style="width:'+((x-from)/(to-from)*100)+'%;background:linear-gradient(90deg,#7b2ff7,#f107a3)"></i></div><div class="muted" style="font-size:13px">'+(to-x)+' XP to level '+(lv+1)+(nextEvo?' · evolves at level '+nextEvo:' · fully evolved')+'</div><div class="muted" style="font-size:13px">Battle crit chance: '+Math.round(critChance()*100)+'%</div></div>'+
+ '<button class="btn gold" id="htc"'+(S.eggs?'':' disabled')+'>'+ic('egg','width:20px;height:20px;vertical-align:-4px')+' Hatch an egg ('+S.eggs+')</button>'+
+ '<h2>Collection '+Object.keys(S.pets).length+' / '+PETS.length+'</h2><div class="pgrid">'+PETS.map(function(p){var own=S.pets[p[0]];return '<button class="pg'+(own?'':' lockd')+(p[0]===a?' act':'')+'" '+(own?'data-pet="'+p[0]+'"':'')+'>'+(own?petSVG(p[0],petStage(p[0]),p[0]===a?S.wear:null):'<div class="qm">?</div>')+'<b>'+(own?p[1]:'???')+'</b><span style="color:'+RARC[p[5]]+'">'+p[5]+(own?' · Lv '+petLvl(p[0]):'')+'</span></button>'}).join('')+'</div><p class="muted" style="font-size:13px">Your active companion earns XP whenever you do. Tap a companion to make it active.</p>';
+ app.innerHTML=h;document.getElementById('htc').onclick=function(){hatch(pets)};
+ app.querySelectorAll('[data-pet]').forEach(function(b){b.onclick=function(){S.activePet=b.getAttribute('data-pet');save();sfx.ok(2);pets()}})}
+/* arena: endless waves, 3 hearts */
+function heartsHTML(n){var s='';for(var i=0;i<3;i++)s+='<span class="ht'+(i<n?'':' off')+'">'+ic('heart')+'</span>';return s}
+function arena(){tabs('arena');app.innerHTML=hud()+'<h1>Arena</h1><div class="muted">Endless monster waves. 3 hearts. How far can you go?</div><div class="card center arenac"><div class="bt-mon idle">'+monsterSVG(Math.floor(Math.random()*9))+'</div><div class="big" style="color:var(--g);font-size:44px">'+S.arenaBest+'</div><div class="muted">Best wave</div><button class="btn" id="ago">Enter the Arena</button></div><div class="card" style="font-size:14.5px"><b>How it works</b><ul style="margin:6px 0 0;padding-left:20px"><li>Right answers hit the monster. Combos and your companion\'s crits hit harder.</li><li>Each monster you beat gives coins. Every 5th wave drops an egg.</li><li>A wrong answer costs a heart. Lose all 3 and the run ends.</li></ul></div>';
+ document.getElementById('ago').onclick=function(){go('arenaRun')}}
+function newMon(w){var i=Math.floor(Math.random()*9);var mx=30+w*10;return {idx:i,name:MONS[i][0],hp:mx,max:mx,wave:w}}
+function arenaRun(){tabs('arena');combo=0;touchStreak();var B=newMon(1),coinsWon=0,eggs=0;
+ runQuiz({qs:shuffle(allQs()),endless:true,hearts:3,battle:B,onKill:function(b,el){var c=10+b.wave*2;coinsWon+=c;addCoins(c,el);qEv('kill');if(b.wave%5===0){S.eggs++;eggs++;save();toast('Wave '+b.wave+' cleared: you found an egg!')}else toast('Wave '+b.wave+' cleared! +'+c+' coins');if(b.wave>=5)badge('wave5');if(b.wave>=10)badge('wave10');var n=newMon(b.wave+1);for(var k in n)b[k]=n[k]},
+  done:function(r){var w=B.wave-1,best=w>S.arenaBest;if(best){S.arenaBest=w;save();sfx.win();confetti(160)}addXP(w*5);
+  app.innerHTML=hud()+'<div class="card center">'+monsterSVG(B.idx)+'<h1>'+(best&&w>0?'New best: wave '+w+'!':'Run over')+'</h1><p class="muted">'+w+' wave'+(w===1?'':'s')+' cleared · '+coinsWon+' coins'+(eggs?' · '+eggs+' egg'+(eggs>1?'s':''):'')+' · +'+w*5+' XP · best '+S.arenaBest+'</p>'+(S.arenaBest>w&&w>0?'<p>Only '+(S.arenaBest-w+1)+' more wave'+(S.arenaBest-w+1===1?'':'s')+' to beat your best!</p>':'')+'<button class="btn gold" data-go="arenaRun">Go again</button><button class="btn alt" data-go="home">Map</button></div>'}})}
+
 var TIPS=['Wrong answers come back at the end of the quiz. You can\'t lose, so keep going until every one is right.','A 5-answer combo doubles your XP. Ten in a row triples it.','Open the daily chest every day to keep your streak and get bonus XP.','Launch Day (level 9) is the checklist you need before publishing to Play and the App Store.','Install this app from the button above. You\'ll be using the same PWA technology Shukr uses today.'];
 /* ---------- install (PWA) ---------- */
 var deferred=null;
@@ -245,15 +415,21 @@ function doInstall(){if(deferred){deferred.prompt();deferred.userChoice.then(fun
  document.body.appendChild(sh);sh.onclick=function(e){if(e.target===sh||e.target.id==='shx')sh.remove()}}
 if(standalone()&&!S.badges.installed){setTimeout(function(){badge('installed')},1500)}
 /* ---------- home ---------- */
-function home(){tabs('home');var n=passed(),L=DATA.levels.length;var nextIdx=-1;for(var i=0;i<L;i++){if(!S.stars[DATA.levels[i].id]){nextIdx=i;break}}
+var homeSeen=false;
+function home(){tabs('home');if(!S.activePet){app.innerHTML=hud();starterPick();return}var newDay=loginCheck();if((newDay||!S.loginClaimed)&&!homeSeen){homeSeen=true;setTimeout(loginSheet,350)}homeSeen=true;var n=passed(),L=DATA.levels.length;var nextIdx=-1;for(var i=0;i<L;i++){if(!S.stars[DATA.levels[i].id]){nextIdx=i;break}}
  var chestReady=S.chestDay!==today();
  var h=hud()+'<div class="hero">'+ic('moon').replace('<svg','<svg class="moon"')+'<h1>Shukr Quest</h1><div>Learn how the Shukr app is really built, and what it takes to publish it on Google Play and the App Store.</div><div style="margin-top:10px;font-weight:800">'+n+' / '+L+' levels cleared</div><div class="lvlbar" style="margin:6px 0 0;background:#0005"><i style="width:'+(n/L*100)+'%;background:var(--g)"></i></div></div>'+
  '<div id="instwrap">'+installHTML()+'</div>'+
  '<button class="chest '+(chestReady?'ready':'')+'" id="chest">'+ic('chest')+'<span style="flex:1"><b>'+(chestReady?'Daily chest is ready!':'Chest opened today')+'</b><div class="muted" style="font-size:13px">'+(chestReady?'Tap to open for bonus XP':'Come back tomorrow · streak '+S.streak+' day'+(S.streak===1?'':'s'))+'</div></span></button>'+
- '<div class="mascot"><div class="face">'+ic('moon')+'</div><div class="bubble">'+TIPS[Math.floor(Math.random()*TIPS.length)]+'</div></div><div class="path">';
+ (S.streak>0&&S.lastDay!==today()&&(gapDays()===1||S.freeze>=gapDays()-1)?'<div class="risk">'+ic('fire')+'<div><b>Your '+S.streak+'-day streak ends at midnight!</b><div style="font-size:13px">Answer one question to keep it'+(S.freeze?' · '+S.freeze+' freeze'+(S.freeze>1?'s':'')+' ready':'')+'</div></div></div>':'')+
+ '<div class="mascot petm"><button class="pface" data-go="pets">'+petSVG(S.activePet,petStage(S.activePet),S.wear)+'<span class="plv">Lv '+petLvl(S.activePet)+'</span></button><div class="bubble">'+TIPS[Math.floor(Math.random()*TIPS.length)]+'</div></div>'+
+ '<div class="quick"><button id="spinb" class="'+(S.spinDay!==today()?'ready':'')+'">'+ic('wheel')+'<span>'+(S.spinDay!==today()?'Free spin!':'Spun')+'</span></button><button id="eggb" class="'+(S.eggs?'ready':'')+'">'+ic('egg')+'<span>'+S.eggs+' egg'+(S.eggs===1?'':'s')+'</span></button><button data-go="arena">'+ic('sword')+'<span>Best wave '+S.arenaBest+'</span></button></div>'+
+ questsHTML()+'<div class="path">';
  DATA.levels.forEach(function(l,i){var unlocked=i===0||S.stars[DATA.levels[i-1].id]>0;var st=S.stars[l.id]||0;
   h+='<button class="node '+(unlocked?'':'locked ')+(st?'done ':'')+(i===nextIdx?'next':'')+'" '+(unlocked?'data-lvl="'+i+'"':'')+'><span class="ic">'+ic(unlocked?(st?'check':l.icon):'lock')+'</span><span style="flex:1"><span class="muted" style="font-size:12px">LEVEL '+(i+1)+' · '+l.cards.length+' cards · '+l.qs.length+' questions</span><b>'+l.title+'</b><span class="stars">'+(st?'★'.repeat(st)+'☆'.repeat(3-st):(unlocked?'Tap to start':'Locked'))+'</span></span></button>'});
  var allDone=n===L;
+ h+='<button class="node speed" data-go="arena"><span class="ic" style="background:linear-gradient(135deg,#ff5d6c,#7b2ff7)">'+ic('sword')+'</span><span style="flex:1"><span class="muted" style="font-size:12px">ENDLESS MODE</span><b>Monster Arena</b><span class="stars">Beat waves, win coins and eggs · best wave '+S.arenaBest+'</span></span></button>';
+ h+='<button class="node speed" data-go="cards"><span class="ic" style="background:linear-gradient(135deg,#8fc3ff,#5b7cfa)">'+ic('cards')+'</span><span style="flex:1"><span class="muted" style="font-size:12px">PRACTICE</span><b>Flashcards</b><span class="stars">'+Object.keys(S.known).length+' / '+DATA.glossary.length+' terms known</span></span></button>';
  h+='<button class="node speed" data-match="1"><span class="ic" style="background:linear-gradient(135deg,#3ecf8e,#2a9df4)">'+ic('gem')+'</span><span style="flex:1"><span class="muted" style="font-size:12px">MINI GAME</span><b>Match-up</b><span class="stars">Pair each piece of tech with its job'+(S.matchBest?' · best '+S.matchBest+'s':'')+'</span></span></button>';
  h+='<button class="node speed '+(n>=2?'':'locked')+'" '+(n>=2?'data-speed="1"':'')+'><span class="ic">'+ic(n>=2?'timer':'lock')+'</span><span style="flex:1"><span class="muted" style="font-size:12px">BONUS MODE</span><b>Speed Round</b><span class="stars">'+(n>=2?'60 seconds, as many as you can'+(S.speedBest?' · best '+S.speedBest:''):'Clear 2 levels')+'</span></span></button>';
  h+='<button class="node boss '+(allDone?'':'locked')+'" '+(allDone?'data-boss="1"':'')+'><span class="ic">'+ic(allDone?'crown':'lock')+'</span><span style="flex:1"><span class="muted" style="font-size:12px">FINAL BOSS</span><b>The Architect\'s Exam</b><span class="stars">'+(allDone?('20 questions, 20 s each'+(S.bossBest?' · best '+S.bossBest+'/20':'')):'Clear all '+L+' levels')+'</span></span></button></div>';
@@ -263,7 +439,10 @@ function home(){tabs('home');var n=passed(),L=DATA.levels.length;var nextIdx=-1;
  var bb=app.querySelector('[data-boss]');if(bb)bb.onclick=function(){go('boss')};
  var mb=app.querySelector('[data-match]');if(mb)mb.onclick=function(){go('match')};
  var sb=app.querySelector('[data-speed]');if(sb)sb.onclick=function(){go('speed')};
- document.getElementById('chest').onclick=function(e){if(S.chestDay===today()){toast('Already opened today. Come back tomorrow!');return}touchStreak();S.chestDay=today();var bonus=[15,20,25,30,50][Math.floor(Math.random()*5)]+Math.min(S.streak,7)*5;save();sfx.win();confetti(90);addXP(bonus,e.currentTarget);badge('chest');toast('Chest: +'+bonus+' XP (streak bonus included)');setTimeout(home,1200)};
+ document.getElementById('chest').onclick=function(e){if(S.chestDay===today()){toast('Already opened today. Come back tomorrow!');return}touchStreak();S.chestDay=today();var bonus=[15,20,25,30,50][Math.floor(Math.random()*5)]+Math.min(S.streak,7)*5,cb=10+Math.min(S.streak,10)*3;save();sfx.win();confetti(90);addXP(bonus,e.currentTarget);addCoins(cb,e.currentTarget);badge('chest');qEv('chest');toast('Chest: +'+bonus+' XP and '+cb+' coins');homeLater(1200)};
+ document.getElementById('spinb').onclick=spinSheet;document.getElementById('eggb').onclick=function(){hatch(home)};
+ app.querySelectorAll('[data-qc]').forEach(function(b){b.onclick=function(){var Q=quests(),x=Q.list[+b.getAttribute('data-qc')],d=qDef(x.id);if(x.c||x.n<d[3])return;x.c=1;save();addCoins(d[4],b);sfx.coin();confetti(50);homeLater(700)}});
+ var qb=document.getElementById('qbonus');if(qb)qb.onclick=function(){var Q=quests();if(Q.bonus)return;Q.bonus=1;S.eggs++;save();badge('quests3');hatch(home)};
  document.getElementById('reset').onclick=function(){if(confirm('Erase all XP, stars and badges?')){var m=S.muted;localStorage.removeItem(KEY);S=load();S.muted=m;save();home()}};
 }
 /* ---------- lesson: swipeable bite-size cards with quick checks ---------- */
@@ -301,57 +480,68 @@ function lesson(i){tabs('home');var l=DATA.levels[i];touchStreak();var p=Math.mi
   if(!S.read[l.id]){S.read[l.id]=1;addXP(10,document.getElementById('nx'));if(Object.keys(S.read).length>=DATA.levels.length)badge('reader')}S.page[l.id]=0;save();go('quiz',i)}
  draw()}
 /* ---------- Match-up: pair each tech with what it does ---------- */
-function match(){combo=0;touchStreak();var round=shuffle(DATA.pairs).slice(0,5),left=shuffle(round),right=shuffle(round),sel=null,doneN=0,miss=0,t0=Date.now();
+function match(){tabs('home');combo=0;touchStreak();var round=shuffle(DATA.pairs).slice(0,5),left=shuffle(round),right=shuffle(round),sel=null,doneN=0,miss=0,t0=Date.now();
  app.innerHTML=hud()+'<div class="qhead"><button class="chip" data-go="home">✕</button><b style="flex:1;text-align:center">Match-up</b><span class="chip" id="mleft">5 left</span></div><p class="muted" style="margin:4px 0 10px">Tap a name, then tap what it does.</p><div class="mgrid" id="mg"></div>';
  var mg=document.getElementById('mg');var h='';for(var k=0;k<5;k++){h+='<button class="mt l" data-n="'+left[k][0]+'">'+left[k][0]+'</button><button class="mt r" data-n="'+right[k][0]+'">'+right[k][1]+'</button>'}mg.innerHTML=h;
  mg.querySelectorAll('.mt').forEach(function(b){b.onclick=function(){var isL=b.classList.contains('l');
   if(!sel||sel.classList.contains('l')===isL){if(sel)sel.classList.remove('sel');sel=b;b.classList.add('sel');sfx.tap();return}
   if(sel.getAttribute('data-n')===b.getAttribute('data-n')){sel.classList.add('done');b.classList.add('done');doneN++;combo++;addXP(6,b);sfx.ok(doneN);document.getElementById('mleft').textContent=(5-doneN)+' left';sel=null;if(doneN===5)setTimeout(fin,450)}
   else{miss++;combo=0;sfx.bad();b.classList.add('bad');sel.classList.add('bad');var s2=sel;setTimeout(function(){b.classList.remove('bad');s2.classList.remove('bad','sel')},400);sel=null}}});
- function fin(){var secs=Math.round((Date.now()-t0)/1000);var perfect=miss===0;if(perfect)badge('match');S.matchBest=S.matchBest&&S.matchBest<secs?S.matchBest:secs;save();sfx.win();confetti(perfect?160:90);addXP(perfect?20:10);
+ function fin(){var secs=Math.round((Date.now()-t0)/1000);var perfect=miss===0;if(perfect)badge('match');qEv('match');addCoins(perfect?25:12);S.matchBest=S.matchBest&&S.matchBest<secs?S.matchBest:secs;save();sfx.win();confetti(perfect?160:90);addXP(perfect?20:10);
   app.innerHTML=hud()+'<div class="card center"><div class="big" style="color:var(--g)">'+secs+'s</div><h1>'+(perfect?'Perfect match!':'All matched!')+'</h1><p class="muted">'+miss+' mistake'+(miss===1?'':'s')+' · +'+(perfect?20:10)+' XP bonus · best '+S.matchBest+'s</p><button class="btn gold" data-go="match">Play again</button><button class="btn alt" data-go="home">Map</button></div>'}
 }
 /* ---------- quiz engine: unlimited hearts, misses come back ---------- */
 var combo=0;
 function comboMult(){return combo>=10?3:combo>=5?2:1}
-function runQuiz(o){var queue=o.qs.map(function(q){return {q:q,retry:false}}),total=o.qs.length,done=0,firstTry=0,misses=0,started=Date.now();
+/* ---------- quiz engine v3: battles, hearts, crits, potions ---------- */
+function runQuiz(o){var src=o.qs,queue=src.map(function(q){return {q:q,retry:false}}),total=src.length,done=0,firstTry=0,misses=0,started=Date.now(),hearts=o.hearts||0,B=o.battle;
  function finish(){clearTimers();o.done({firstTry:firstTry,misses:misses,total:total,ms:Date.now()-started})}
- function next(){clearTimers();if(o.until&&Date.now()>o.until)return finish();if(!queue.length)return finish();var item=queue.shift(),q=item.q;
+ function hpPct(){return B.level?Math.max(0,(total-done)/total*100):Math.max(0,B.hp/B.max*100)}
+ function battleHTML(){if(!B)return '';return '<div class="bt"><div class="bt-pet" id="btp">'+(S.activePet?petSVG(S.activePet,petStage(S.activePet),S.wear):'')+'</div><div class="bt-vs">'+(o.endless?'WAVE '+B.wave:'VS')+'</div><div class="bt-mon" id="btm">'+monsterSVG(B.idx)+'</div></div><div class="hpw"><b>'+B.name+'</b><div class="hpbar"><i id="hp" style="width:'+hpPct()+'%"></i></div></div>'}
+ function next(){clearTimers();if(o.until&&Date.now()>o.until)return finish();if(o.endless&&!queue.length)queue=shuffle(allQs()).map(function(q){return {q:q,retry:false}});if(!queue.length)return finish();var item=queue.shift(),q=item.q;
   var order=shuffle(q.a.map(function(t,j){return {t:t,ok:j===0}}));
-  var progress=o.until?'':'<div class="prog"><i style="width:'+(done/total*100)+'%"></i></div>';
-  app.innerHTML=hud()+'<div class="qhead"><button class="chip" data-go="home">✕</button>'+progress+(o.until?'<span class="chip" style="color:var(--g)">'+ic('timer')+'<span id="clock">'+Math.max(0,Math.ceil((o.until-Date.now())/1000))+'</span>s</span><span class="sp"></span><span class="chip">'+firstTry+' right</span>':'')+'<span class="combo">'+(combo>=2?combo+'× combo'+(comboMult()>1?'<br>'+comboMult()+'× XP':''):'')+'</span></div>'+(o.timer?'<div class="timer"><i id="tm" style="width:100%"></i></div>':'')+
+  var progress=(o.until||o.endless)?'':'<div class="prog"><i style="width:'+(done/total*100)+'%"></i></div>';
+  app.innerHTML=hud()+'<div class="qhead"><button class="chip" data-go="home">✕</button>'+progress+(o.endless?'<span class="hts">'+heartsHTML(hearts)+'</span><span class="sp"></span>':'')+(o.until?'<span class="chip" style="color:var(--g)">'+ic('timer')+'<span id="clock">'+Math.max(0,Math.ceil((o.until-Date.now())/1000))+'</span>s</span><span class="sp"></span><span class="chip">'+firstTry+' right</span>':'')+'<span class="combo'+(combo>=5?' hot':'')+'">'+(combo>=2?combo+'× combo'+(comboMult()>1?'<br>'+comboMult()+'× XP':''):'')+'</span></div>'+(S.boost?'<div class="boost">'+ic('flask')+'Double XP · '+S.boost+' left</div>':'')+battleHTML()+(o.timer?'<div class="timer"><i id="tm" style="width:100%"></i></div>':'')+
   (item.retry?'<span class="retry">Second chance</span>':'')+'<h2>'+q.q+'</h2>'+order.map(function(x,j){return '<button class="opt" data-j="'+j+'">'+x.t+'</button>'}).join('')+'<div id="fb"></div>';
   var answered=false;
-  function answer(j,btn){if(answered)return;answered=true;clearTimers();var pick=j>=0?order[j]:{ok:false};
+  function answer(j,btn){if(answered)return;answered=true;clearTimers();var pick=j>=0?order[j]:{ok:false},crit=false;
    app.querySelectorAll('.opt').forEach(function(b,x){if(order[x].ok)b.classList.add('ok')});
-   if(pick.ok){done++;if(!item.retry)firstTry++;combo++;var gain=(item.retry?5:10)*comboMult();if(o.xpScale)gain=Math.round(gain*o.xpScale);addXP(gain,btn);sfx.ok(Math.min(combo,10));S.answered++;S.correct++;if(combo>=5)badge('combo5');if(combo>=10)badge('combo10');if(combo===5||combo===10){confetti(50);toast(combo+' in a row! '+comboMult()+'× XP')}}
-   else{combo=0;misses++;S.answered++;sfx.bad();if(btn)btn.classList.add('bad');if(!o.until)queue.push({q:q,retry:true})}
+   if(pick.ok){done++;if(!item.retry)firstTry++;combo++;var gain=(item.retry?5:10)*comboMult();if(o.xpScale)gain=Math.round(gain*o.xpScale);if(S.boost>0){gain*=2;S.boost--}addXP(gain,btn);sfx.ok(Math.min(combo,10));S.answered++;S.correct++;qEv('right');
+    if(combo>=5)badge('combo5');if(combo>=10)badge('combo10');if(combo>=20)badge('combo20');if(combo===5)qEv('combo');
+    if(combo===5||combo===10||combo===20||combo===30){confetti(50+combo*3);toast(combo+' in a row! '+comboMult()+'× XP');addCoins(combo,btn)}
+    if(B){crit=Math.random()<critChance();var dmg=10*comboMult()*(crit?2:1);var pe=document.getElementById('btp'),me=document.getElementById('btm');if(pe){pe.classList.add('atk')}if(me){setTimeout(function(){me.classList.add('hit');var d=document.createElement('div');d.className='dmg'+(crit?' crit':'');d.textContent=(crit?'CRIT! ':'-')+dmg;me.appendChild(d)},180)}
+     if(crit){S.crits++;badge('crit');addCoins(5,me);buzz([10,20,40])}
+     if(!B.level)B.hp-=dmg;setTimeout(function(){var hp=document.getElementById('hp');if(hp)hp.style.width=hpPct()+'%'},200);
+     if(o.endless&&B.hp<=0){var deadIdx=B.idx;setTimeout(function(){if(me)me.classList.add('dead')},250);o.onKill(B,btn);sfx.win();confetti(70)}}
+    lootRoll(btn)}
+   else{combo=0;misses++;S.answered++;sfx.bad();if(btn)btn.classList.add('bad');if(!o.until&&!o.endless)queue.push({q:q,retry:true});if(o.endless){queue.push({q:q,retry:true});hearts--;var hs=app.querySelector('.hts');if(hs)hs.innerHTML=heartsHTML(hearts);var pe2=document.getElementById('btp');if(pe2)pe2.classList.add('hurt')}}
    save();
    if(o.until){setTimeout(next,pick.ok?350:900);return}
-   document.getElementById('fb').innerHTML='<div class="why"><b>'+(pick.ok?['Correct!','Nice!','Spot on!','Yes!'][Math.floor(Math.random()*4)]:(j<0?'Time\'s up.':'Not quite.'))+'</b> '+q.why+(pick.ok?'':'<div class="muted" style="font-size:13px;margin-top:4px">No hearts to lose. This one comes back at the end.</div>')+'</div><button class="btn" id="nx">'+(queue.length?'Continue':'See results')+'</button>';
-   var nb=document.getElementById('nx');try{nb.scrollIntoView({behavior:'smooth',block:'nearest'})}catch(e){}nb.onclick=function(){next()}}
+   var over=o.endless&&hearts<=0;
+   document.getElementById('fb').innerHTML='<div class="why"><b>'+(pick.ok?(crit?'Critical hit!':['Correct!','Nice!','Spot on!','Yes!','Boom!'][Math.floor(Math.random()*5)]):(j<0?'Time\'s up.':'Not quite.'))+'</b> '+q.why+(pick.ok||o.endless?'':'<div class="muted" style="font-size:13px;margin-top:4px">No hearts to lose. This one comes back at the end.</div>')+(over?'<div style="color:var(--bad);font-weight:800;margin-top:4px">Out of hearts!</div>':'')+'</div><button class="btn" id="nx">'+(over?'See results':(queue.length||o.endless?'Continue':'See results'))+'</button>';
+   var nb=document.getElementById('nx');try{nb.scrollIntoView({behavior:'smooth',block:'nearest'})}catch(e){}nb.onclick=function(){if(over)finish();else next()}}
   app.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){answer(+b.getAttribute('data-j'),b)}});
   if(o.timer){var left=o.timer*4,tm=document.getElementById('tm');stopTimers.push(setInterval(function(){left--;tm.style.width=(left/(o.timer*4)*100)+'%';if(left<=0)answer(-1,null)},250))}
   if(o.until){var ck=document.getElementById('clock');stopTimers.push(setInterval(function(){var s=Math.max(0,Math.ceil((o.until-Date.now())/1000));ck.textContent=s;if(s<=0){answered=true;finish()}},250))}
  }
  next()}
 function starsFor(r){var acc=r.firstTry/r.total;return acc>=1?3:acc>=0.7?2:1}
-function quiz(i){var l=DATA.levels[i];combo=0;
- runQuiz({qs:shuffle(l.qs),done:function(r){var st=starsFor(r);var prev=S.stars[l.id]||0;var first=!prev;
-  if(st>prev){S.stars[l.id]=st;save()}if(first)addXP(30);badge('first');if(st===3)badge('perfect');var n=passed();if(n>=5)badge('half');if(n>=DATA.levels.length)badge('all');
+function quiz(i){tabs('home');var l=DATA.levels[i];combo=0;
+ runQuiz({qs:shuffle(l.qs),battle:{idx:i,name:MONS[i%MONS.length][0],level:true},done:function(r){var st=starsFor(r);var prev=S.stars[l.id]||0;var first=!prev;
+  if(st>prev){S.stars[l.id]=st;save()}if(first){addXP(30);S.eggs++;save()}var cw=first?40+st*10:st*8;addCoins(cw);qEv('level');badge('first');if(st===3)badge('perfect');var n=passed();if(n>=5)badge('half');if(n>=DATA.levels.length)badge('all');
   sfx.win();confetti(st===3?200:110);
   var msg=st===3?'Flawless! Every answer right first time.':st===2?'Great job! A couple needed a second try.':'Cleared! Replay it later to earn more stars.';
-  app.innerHTML=hud()+'<div class="card center"><div class="big" style="color:var(--g)">'+'★'.repeat(st)+'<span style="opacity:.2">'+'★'.repeat(3-st)+'</span></div><h1>Level cleared!</h1><p>'+msg+'</p><p class="muted">'+r.firstTry+' / '+r.total+' right first time'+(first?' · +30 XP clear bonus':'')+'</p>'+
+  app.innerHTML=hud()+'<div class="card center"><div class="big" style="color:var(--g)">'+'★'.repeat(st)+'<span style="opacity:.2">'+'★'.repeat(3-st)+'</span></div><div class="bt-mon dead">'+monsterSVG(i)+'</div><h1>'+MONS[i%MONS.length][0]+' defeated!</h1><p>'+msg+'</p><p class="muted">'+r.firstTry+' / '+r.total+' right first time · +'+cw+' coins'+(first?' · +30 XP · 1 egg!':'')+'</p>'+(first?'<button class="btn gold" id="hx">Hatch your egg</button>':'')+
   (i+1<DATA.levels.length?'<button class="btn" id="nxt">Next level: '+DATA.levels[i+1].title+'</button>':'<button class="btn gold" data-go="home">All levels cleared: the Final Boss awaits!</button>')+
   (st<3?'<button class="btn alt" id="rt">Replay for 3 stars</button>':'')+'<button class="btn alt" id="rl">Re-read the lesson</button><button class="btn alt" data-go="home">Map</button></div>';
-  var nx=document.getElementById('nxt');if(nx)nx.onclick=function(){go('lesson',i+1)};var rt=document.getElementById('rt');if(rt)rt.onclick=function(){go('quiz',i)};document.getElementById('rl').onclick=function(){S.page[l.id]=0;go('lesson',i)};
+  var hx=document.getElementById('hx');if(hx)hx.onclick=function(){hatch(home)};var nx=document.getElementById('nxt');if(nx)nx.onclick=function(){go('lesson',i+1)};var rt=document.getElementById('rt');if(rt)rt.onclick=function(){go('quiz',i)};document.getElementById('rl').onclick=function(){S.page[l.id]=0;go('lesson',i)};
  }})}
 function allQs(){var all=[];DATA.levels.forEach(function(l){all=all.concat(l.qs)});return all}
-function boss(){combo=0;touchStreak();
- runQuiz({qs:shuffle(allQs()).slice(0,20),timer:20,xpScale:1.5,done:function(r){var win=r.firstTry>=16;if(r.firstTry>S.bossBest){S.bossBest=r.firstTry;save()}if(win){badge('boss');addXP(150);sfx.win();confetti(250)}
-  app.innerHTML=hud()+'<div class="card center">'+ic(win?'crown':'trophy','width:70px;height:70px;stroke:'+(win?'#f5c451':'#b9add8'))+'<h1>'+(win?'Boss defeated!':'So close!')+'</h1><p class="muted">'+r.firstTry+' / 20 right first time. You need 16 to win.'+(win?' · +150 XP':'')+'</p><p>'+(win?'You understand Shukr\'s architecture well enough to explain it to a developer or an app reviewer.':'Missed questions came back as second chances, but only first-try answers count against the Boss.')+'</p><button class="btn" data-go="boss">Fight again</button><button class="btn alt" data-go="home">Map</button></div>'}})}
-function speed(){combo=0;touchStreak();var qs=shuffle(allQs()).concat(shuffle(allQs()));
- runQuiz({qs:qs,until:Date.now()+60000,done:function(r){var sc=r.firstTry;var best=sc>S.speedBest;if(best){S.speedBest=sc;save()}if(sc>=10)badge('speed');addXP(sc*2);if(best&&sc>0){sfx.win();confetti(120)}
+function boss(){tabs('home');combo=0;touchStreak();
+ runQuiz({qs:shuffle(allQs()).slice(0,20),timer:20,xpScale:1.5,battle:{idx:9,name:'The Architect',level:true},done:function(r){var win=r.firstTry>=16;if(r.firstTry>S.bossBest){S.bossBest=r.firstTry;save()}if(win){badge('boss');addXP(150);addCoins(200);S.eggs++;save();sfx.win();confetti(250)}
+  app.innerHTML=hud()+'<div class="card center">'+ic(win?'crown':'trophy','width:70px;height:70px;stroke:'+(win?'#f5c451':'#b9add8'))+'<h1>'+(win?'Boss defeated!':'So close!')+'</h1><p class="muted">'+r.firstTry+' / 20 right first time. You need 16 to win.'+(win?' · +150 XP · 200 coins · 1 egg':'')+'</p><p>'+(win?'You understand Shukr\'s architecture well enough to explain it to a developer or an app reviewer.':'Missed questions came back as second chances, but only first-try answers count against the Boss.')+'</p><button class="btn" data-go="boss">Fight again</button><button class="btn alt" data-go="home">Map</button></div>'}})}
+function speed(){tabs('home');combo=0;touchStreak();var qs=shuffle(allQs()).concat(shuffle(allQs()));
+ runQuiz({qs:qs,until:Date.now()+60000,done:function(r){var sc=r.firstTry;var best=sc>S.speedBest;if(best){S.speedBest=sc;save()}if(sc>=10)badge('speed');addXP(sc*2);addCoins(sc);qEv('speed');if(best&&sc>0){sfx.win();confetti(120)}
   app.innerHTML=hud()+'<div class="card center"><div class="big" style="color:var(--g)">'+sc+'</div><h1>'+(best&&sc>0?'New best!':'Time!')+'</h1><p class="muted">'+sc+' right in 60 seconds · best '+S.speedBest+' · +'+sc*2+' XP bonus</p><button class="btn gold" data-go="speed">Go again</button><button class="btn alt" data-go="home">Map</button></div>'}})}
 /* ---------- flashcards ---------- */
 function cards(){tabs('cards');touchStreak();var deck=shuffle(DATA.glossary.filter(function(g){return !S.known[g[0]]}));var known=Object.keys(S.known).length,total=DATA.glossary.length;
@@ -365,7 +555,7 @@ function cards(){tabs('cards');touchStreak();var deck=shuffle(DATA.glossary.filt
   var ag=document.getElementById('ag');if(ag)ag.onclick=again;
   var kn=document.getElementById('kn');if(kn)kn.onclick=function(e){knew(e.target)}}
  function again(){deck.push(deck.shift());flip=false;sfx.tap();draw()}
- function knew(el){var c=deck.shift();S.known[c[0]]=1;known++;addXP(3,el);sfx.ok(0);flip=false;save();if(!deck.length)return cards();draw()}
+ function knew(el){var c=deck.shift();S.known[c[0]]=1;known++;addXP(3,el);qEv('card');sfx.ok(0);flip=false;save();if(!deck.length)return cards();draw()}
  draw()}
 function badges(){tabs('badges');var got=BADGES.filter(function(b){return S.badges[b[0]]}).length;var acc=S.answered?Math.round(S.correct/S.answered*100):0;
  app.innerHTML=hud()+'<h1>Trophies</h1><div class="muted">'+got+' / '+BADGES.length+' unlocked</div><div class="badges" style="margin-top:12px">'+BADGES.map(function(b){return '<div class="badge '+(S.badges[b[0]]?'':'off')+'"><div class="e">'+ic(b[3])+'</div><b>'+b[1]+'</b><div class="muted">'+b[2]+'</div></div>'}).join('')+'</div>'+
