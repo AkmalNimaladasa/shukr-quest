@@ -1,0 +1,62 @@
+{
+"01-big-picture": [
+ {"q":"What two halves is Shukr made of?","a":["A server (Node.js + Express) and a client (JavaScript in the browser)","An iOS app and an Android app","A React front end and a Firebase back end","A WordPress site and a mobile app"],"why":"One web app: the server stores data and does heavy work; the client draws every screen. They talk over HTTPS with JSON."},
+ {"q":"How do the phone and the server talk to each other?","a":["HTTPS calls to /api/... that send and receive JSON","Bluetooth","SMS messages","They share one database file on the phone"],"why":"Every action (tick a prayer, ask Alim) is a JSON request to an /api route."},
+ {"q":"Is there separate iOS and Android code in Shukr today?","a":["No, the same HTML/JS/CSS runs everywhere","Yes, Swift for iOS and Kotlin for Android","Only Android has its own code","Only iOS has its own code"],"why":"One codebase runs in Chrome, Safari, desktop and the installed PWA."},
+ {"q":"How are Shukr's features organised?","a":["As plug-ins: lib/features/*.js on the server and public/js/features/*.js on the client","All in one giant file","As separate apps per feature","As WordPress plugins"],"why":"Each plug-in owns its routes, tables and CSS prefix, so features don't break each other."},
+ {"q":"Where are prayer times calculated?","a":["On the phone, with the adhan.js library","By a paid prayer-time API","By scraping Muslim Pro","By the AI model"],"why":"On-device maths is free, private, works offline and worldwide."}
+],
+"02-tech-stack": [
+ {"q":"Is Shukr built with React?","a":["No, plain (vanilla) JavaScript with no framework","Yes, React with Next.js","Yes, React Native","It uses Vue"],"why":"No framework to learn or update, a small bundle and fast boot on cheap phones. The cost: bigger view files and manual DOM handling."},
+ {"q":"What is PGlite?","a":["Real Postgres compiled to WebAssembly, running inside the Node server","A cloud database by Google","A CSS library","A phone storage API"],"why":"It's a free database with no separate server, but it means only one server can run at a time."},
+ {"q":"How often is the live database snapshot saved to the S3 bucket?","a":["Every 20 seconds","Once a month","Never","Every time someone logs in"],"why":"The whole data directory is saved as a tar.gz every 20 s, plus daily copies kept for 30 days."},
+ {"q":"Which env variable switches Shukr to a managed Postgres database?","a":["DATABASE_URL","PGLITE_OFF","ROAR_API_KEY","CHAT_MODEL"],"why":"Set DATABASE_URL and server.js uses pg.Pool instead of PGlite. It's the most important scaling step."},
+ {"q":"What does esbuild do for Shukr?","a":["Merges ~60 JS modules into one app.bundle.js that old phones can run","Hosts the app","Sends push notifications","Calculates prayer times"],"why":"Raw modern modules gave a blank screen on older iPhones; one old-syntax bundle fixed it."},
+ {"q":"Which library sends push notifications without Firebase?","a":["web-push (VAPID-signed Web Push)","nodemailer","ffmpeg","tz-lookup"],"why":"Web Push is free and vendor-neutral. Native apps would add FCM/APNs beside it."},
+ {"q":"Who hosts Shukr and provides its storage and AI gateway?","a":["Roar AI","Vercel","Netlify","Heroku"],"why":"Roar runs the node:24-alpine container, gives an S3 bucket, env vars, logs and the AI gateway."}
+],
+"03-backend": [
+ {"q":"What is ctx in the server code?","a":["The shared toolbox object (app, q, auth, pushUser, todayFor…) passed to every plug-in","A CSS variable","A database table","The phone's location"],"why":"Plug-ins get everything they need through ctx, so they never edit server.js directly."},
+ {"q":"What three things does a typical server plug-in define?","a":["Prefixed tables, prefixed API routes, and an optional background timer","A logo, a font and a colour","An iOS app, an Android app and a website","A password, a username and an email"],"why":"e.g. tahajjud.js has thj_ tables, /api/tahajjud routes and a 60 s loop for buddy nudges."},
+ {"q":"Which flag on the sid login cookie stops page JavaScript from reading it?","a":["HttpOnly","Secure","SameSite=Lax","Max-Age"],"why":"HttpOnly blocks JS theft; Secure = HTTPS only; SameSite=Lax blocks cross-site form posts (CSRF)."},
+ {"q":"Where does the Alim AI key live?","a":["Only on the server, in an env variable","Inside the phone app bundle","In the user's browser storage","In the GitHub README"],"why":"Anything shipped to phones can be extracted and abused, so keys stay on the server."},
+ {"q":"What is RAG in Alim's memory?","a":["Retrieving relevant past memories by embedding similarity and adding them to the prompt","A random answer generator","A payment gateway","A file format"],"why":"Retrieval-Augmented Generation: find related notes, then give them to the model."},
+ {"q":"Where would you add support for a new payment gateway (IPG)?","a":["A new adapter in lib/pay-providers.js","Edit every feature that sells something","The service worker","The manifest file"],"why":"Features call ctx.createCheckout / ctx.onPaid, so only the adapter changes."}
+],
+"04-frontend": [
+ {"q":"What kind of app is the client?","a":["A Single-Page App with a hash router (#/prayer, #/quran…)","A set of separate HTML pages","A native app","A desktop program"],"why":"One page loads once; the router swaps screens by reading the part after #."},
+ {"q":"What makes a website behave like an installed app (offline, push)?","a":["The service worker (sw.js)","The CSS file","The favicon","The database"],"why":"The service worker caches files, receives pushes and shows notifications."},
+ {"q":"What does the web app manifest provide?","a":["Name, icons, colours, standalone mode and the Install option","Prayer times","User passwords","AI answers"],"why":"Without a manifest the browser won't offer 'Install app'."},
+ {"q":"Which caching strategy does Shukr use for JS/HTML/CSS?","a":["Network-first (try fresh, fall back to the saved copy)","Cache-first forever","No caching at all","Only cache on Sundays"],"why":"Network-first means new code reaches phones quickly but still works offline."},
+ {"q":"How does an edited data file reach phones despite cache-first caching?","a":["data-versions.js adds ?h=<hash> so the file gets a new URL","Users must reinstall","It never does","The server emails it"],"why":"A changed file gets a new hash, so the cache treats it as a new file."}
+],
+"05-walkthroughs": [
+ {"q":"When a user ticks a prayer, what does the phone send?","a":["A POST to /api/prayer with the login cookie","An SMS to the server","A push notification","Nothing, it only stays on the phone"],"why":"The client calls the API; the server saves it in the database."},
+ {"q":"Order of an adhan reminder push:","a":["60 s server tick → compute times → web-push → push service → sw.js shows the notification","The phone emails itself","The AI decides when to remind","The user must open the app first"],"why":"The server loop computes each user's times, dedupes, then sends via the browser's push service."},
+ {"q":"Why can't the PWA play the adhan as the notification sound?","a":["Web Push has no custom-sound option; the phone plays its default sound","The adhan file is too big for the internet","Chrome bans Arabic audio","The server is too slow"],"why":"This is the strongest product reason for a native app with local notifications."},
+ {"q":"Why are Premium purchases blocked inside a store build?","a":["Store rules require their own billing for digital goods","Premium doesn't exist","Payments only work on desktops","Apple bans prayer apps"],"why":"Store builds send X-Shukr-Client; the server returns 403 on digital purchases and CSS hides buy buttons."}
+],
+"06-build-test-deploy": [
+ {"q":"What must you always run after editing public/js or styles.css?","a":["bash build.sh","npm start","git reset","Nothing"],"why":"index.html loads the bundle, not the source modules, so without a build your change isn't served."},
+ {"q":"Why must package.json have no 'build' script?","a":["Roar runs npm run build on an Alpine image without bash, so the deploy fails","Builds are illegal","It slows the phone","GitHub blocks it"],"why":"The bundle is committed pre-built; the script is called build:bundle instead."},
+ {"q":"What is the source of truth for Shukr's code?","a":["The private GitHub repo AkmalNimaladasa/shukr-app","Roar's file browser","A Google Drive folder","The phone"],"why":"Every deploy is a commit, so the live app always matches GitHub."},
+ {"q":"Are user-data backups stored off-site today?","a":["No: 30 days of snapshots live in the same Roar bucket","Yes, in three clouds","Yes, on Google Drive","There are no backups at all"],"why":"Deleting the Roar app would delete them too, which is a real risk to fix before scaling."},
+ {"q":"What does GitHub Actions CI do on every push?","a":["Syntax checks, builds the bundle, runs tests and scans for secrets","Posts to Instagram","Deploys to the App Store","Nothing"],"why":"It catches broken code before it reaches users."}
+],
+"07-pwa-vs-native": [
+ {"q":"Does Shukr NEED an app-store app to work?","a":["No, it already installs, works offline and gets push as a PWA","Yes, websites can't be installed","Yes, it can't use the camera otherwise","Yes, Google requires it"],"why":"To work: no. To succeed at huge scale: an app-store presence is close to required."},
+ {"q":"What is the biggest reason to be in the stores?","a":["Discovery and trust: people search for prayer apps inside the stores","Stores make the app faster","Stores give free hosting","Stores write the code for you"],"why":"A PWA is invisible in store search, and 'downloads' are a store metric."},
+ {"q":"What must an iPhone user do before PWA push works?","a":["Add to Home Screen via Safari Share (iOS 16.4+), then allow notifications","Nothing, it just works","Install Chrome","Jailbreak the phone"],"why":"There's no install prompt on iOS, so most iPhone users never get prayer reminders."},
+ {"q":"Why is the PWA good enough on Android for now?","a":["Install prompts and Web Push work reliably in Android Chrome","Android has no app store","Android phones can't run native apps","Google pays for it"],"why":"The Play Store adds discovery more than features on Android."},
+ {"q":"What does a native app do better for the adhan?","a":["Schedules local notifications on the device with the adhan sound, no server needed","Plays it louder through the internet","Uses AI to sing it","Nothing"],"why":"Local notifications are exact to the minute and work offline."},
+ {"q":"How much does an Apple Developer account cost?","a":["$99 per year","$25 once","Free","$1,000 per month"],"why":"Google Play is $25 once. Cloud builds (e.g. Codemagic) mean you don't need a Mac."}
+],
+"08-mobile-app-roadmap": [
+ {"q":"What should be done BEFORE a big store launch, even before native work?","a":["Own domain, managed Postgres, off-site backups, developer accounts","Rewrite the app in Swift","Delete the PWA","Buy ads"],"why":"Step 0 foundations matter more than native vs PWA."},
+ {"q":"What is a TWA?","a":["An Android app that shows the PWA full-screen in Chrome","A Windows app","A new JavaScript framework","A payment method"],"why":"Trusted Web Activity: a thin Play Store shell around the website, already prepared in store/."},
+ {"q":"What proves to Android that you own the domain for a TWA?","a":["/.well-known/assetlinks.json with the signing key's SHA-256","A phone call to Google","A screenshot of the website","The app icon"],"why":"That's why an own domain is needed before the TWA: assetlinks is domain-bound."},
+ {"q":"What is Capacitor?","a":["A native shell with plugins around a WebView, for iOS and Android","A database","A CSS framework","An AI model"],"why":"It wraps the existing web app and adds native pieces such as local notifications, widgets and haptics."},
+ {"q":"Is a full native rewrite part of the plan?","a":["No, wrap the existing web app instead","Yes, rebuild everything in Swift and Kotlin","Yes, in React Native","Yes, in Flutter"],"why":"Wrapping keeps one codebase that one person can run."},
+ {"q":"What does Apple guideline 4.2 require?","a":["Apps must offer more than a repackaged website","Apps must be free","Apps must use Swift","Apps must have ads"],"why":"Shukr satisfies it with local adhan notifications, widgets, native push, haptics and share."}
+]
+}
