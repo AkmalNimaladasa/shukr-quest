@@ -1,5 +1,5 @@
 // Shukr Quest service worker: network-first for the page (fresh updates), cache fallback for offline.
-const CACHE = 'shukr-quest-29b9b1b3e9';
+const CACHE = 'shukr-quest-fd24762b7b';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));

@@ -7,12 +7,14 @@ On Android, open the link in Chrome and tap **Install**. On iPhone, open it in S
 
 ## What's inside
 - 9 levels: big picture, tech stack, server, phone side, follow the data, build & ship, PWA vs App Store, road to the stores, **Launch Day** (the publishing checklist)
-- Lessons are split into bite-size swipeable cards
+- Lessons are 77 bite-size cards built for phones (step-by-step flows, side-by-side comparisons, tech lists). No tables or code blocks, so there's never any sideways scrolling. Swipe left or tap Next
+- Quick-check questions inside each lesson (+5 XP, try again until right)
+- Match-up mini game: pair each piece of tech with its job
 - **Unlimited hearts**: wrong answers come back as "second chances" until you get them right. Stars rate how many you got right the first time
-- XP, combos (2× at 5, 3× at 10), 7 ranks with a rank-up celebration, a daily streak, a daily treasure chest, 14 badges
+- XP, combos (2× at 5, 3× at 10), 7 ranks with a rank-up celebration, a daily streak, a daily treasure chest, 15 badges
 - Sound effects, vibration and confetti (mute in the top bar)
 - Speed Round (60 seconds), the Final Boss exam (20 timed questions), and 47 glossary flashcards (swipe right if you knew it)
 - Installable PWA that works offline. Progress is saved on your device only
 
 ## Editing
-Lessons are in `lessons/*.md`; quiz questions are in `questions.json` (the first answer is the correct one, shuffled at play time). Run `python3 build.py` to regenerate `index.html` and `sw.js`, then push.
+Lesson cards are in `cards.json` (types: text, flow, split, tech, stats, options, plan, check); the long-form study guide is in `lessons/*.md`; quiz questions are in `questions.json` (the first answer is the correct one, shuffled at play time). Run `python3 build.py` to regenerate `index.html` and `sw.js`, then push.

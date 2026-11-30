@@ -1,0 +1,294 @@
+{
+"01-big-picture": {"title":"The Big Picture","icon":"map","cards":[
+ {"t":"text","h":"What is Shukr?","b":"A Muslim companion app: prayer times and tracker, adhan, Qur'an and hifz, dhikr, a journal, the **Alim** AI guide, a short-video feed, social features and an earn side (marketplace, freelance, courses).","tip":"One person plus AI agents run all of this. The architecture is what makes that possible."},
+ {"t":"split","h":"One app, two halves","a":{"title":"Client (the phone)","icon":"phone","pts":["Plain JavaScript in the browser","Draws every screen","Calculates prayer times itself"]},"b":{"title":"Server (Roar AI)","icon":"server","pts":["Node.js + Express","Stores data, logins, payments","Runs AI, sends push notifications"]},"foot":"They talk over the internet with small JSON messages to /api/... addresses."},
+ {"t":"flow","h":"The whole system, top to bottom","steps":[
+   ["phone","Your phone","Browser or installed app loads index.html, then app.bundle.js (every screen in one file)"],
+   ["bolt","Service worker","Runs in the background: offline cache, push notifications, the 'I prayed' button"],
+   ["route","Internet (HTTPS)","JSON requests to /api/... and file downloads"],
+   ["server","server.js on Roar","Express web server: security, logins, ~555 routes, 32 feature plug-ins"],
+   ["stack","Database + bucket","PGlite database saved to an S3 storage bucket every 20 seconds, plus uploads"],
+   ["gem","Outside services","Roar AI gateway (Alim), web push services, payment gateway, email"]]},
+ {"t":"check","q":"Where are prayer times calculated?","a":["On the phone","On the server","By a paid API"],"why":"On-device maths (adhan.js) is free, works offline and anywhere in the world."},
+ {"t":"text","h":"Idea 1: smart phone for the core","b":"Prayer times, qibla and Hijri dates are calculated **on the phone**. Qur'an, hadith, adhkar and duas ship as static files (~5 MB), downloaded once.\n\nAnything that needs other people or secrets goes to the **server**: accounts, social, AI (its key must never be on a phone), payments, push."},
+ {"t":"text","h":"Idea 2: one codebase","b":"There's **no separate iOS or Android code**. The same HTML, JavaScript and CSS runs in Chrome, Safari, on desktop and as the installed app.","tip":"That's why one person can ship hundreds of routes and dozens of screens."},
+ {"t":"flow","h":"Idea 3: every feature is a plug-in","steps":[
+   ["server","lib/features/tahajjud.js","Server side: its tables, its /api/tahajjud routes, its background timer"],
+   ["phone","public/js/features/tahajjud.js","Phone side: the screens at #/tahajjud"],
+   ["star","CSS prefix thj-","Its own style names, so it never restyles another feature"]]},
+ {"t":"check","q":"Why does each feature get its own CSS prefix?","a":["So features never restyle each other","To make the app faster","Google requires it"],"why":"Two features sharing a class name would silently change each other's look."},
+ {"t":"stats","h":"How big is it?","items":[["~22,000","lines of JavaScript"],["~555","routes"],["~220","database tables"],["32 + 29","plug-ins (server + phone)"],["24","content data files"],["~102 MB","public folder incl. media"]]}
+]},
+"02-tech-stack": {"title":"The Tech Stack","icon":"stack","cards":[
+ {"t":"text","h":"Is it React? No.","b":"Shukr uses **plain (vanilla) JavaScript**, with no React, Vue or Next.js. Each screen is a function that writes HTML into the page.","tip":"Upside: nothing to update, small and fast on cheap phones. Downside: big view files and manual DOM work."},
+ {"t":"tech","h":"Server side","items":[
+   ["Node.js","Runs JavaScript on the server, so the same language is used on both sides"],
+   ["Express","'When a request hits this URL, run this function.' Handles all the routes"],
+   ["PGlite","A real Postgres database running inside the server process. Free, no database server"],
+   ["S3 bucket","Storage for database snapshots, uploads and course videos"],
+   ["web-push","Sends push notifications for free, with no Firebase"],
+   ["adhan / tz-lookup","Prayer-time maths and GPS to time zone"],
+   ["ffmpeg","Audio and video processing (tajweed, video editor)"],
+   ["Roar AI gateway","One key for Alim chat, speech-to-text, text-to-speech, translation"]]},
+ {"t":"tech","h":"Phone side","items":[
+   ["Vanilla JS","Every screen; ~60 source files"],
+   ["esbuild","Merges them into one app.bundle.js that old iPhones can run"],
+   ["Hand-written CSS","Light and dark themes through CSS variables; no Tailwind"],
+   ["Service worker","Offline cache, push, notification buttons"],
+   ["Manifest","Name, icons, full-screen mode, the 'Install app' option"],
+   ["Web APIs","Location, compass, mic, camera, calls (WebRTC), share"]]},
+ {"t":"check","q":"Why does Shukr bundle its code with esbuild?","a":["Older iPhones showed a blank screen without it","To hide the code","Roar requires it"],"why":"One old-syntax bundle runs on Safari 12, older iPhones and in-app browsers."},
+ {"t":"tech","h":"Hosting and tools","items":[
+   ["Roar AI","Hosts the server container, the bucket, env settings, logs and AI"],
+   ["GitHub (private)","AkmalNimaladasa/shukr-app: every live build is a commit"],
+   ["GitHub Actions","On every push: checks, build, tests, secret scan"],
+   ["Bubblewrap","Ready to build the Android Play Store app"]]},
+ {"t":"flow","h":"The big trade-off: the database","steps":[
+   ["server","Database lives in the server's memory","PGlite runs inside the Node process"],
+   ["timer","Every 20 seconds","The whole database is zipped up..."],
+   ["stack","...and saved to the S3 bucket","Plus a daily copy kept for 30 days"],
+   ["rocket","On restart","Download the latest snapshot and carry on"]]},
+ {"t":"split","h":"Good vs risky","a":{"title":"Good","icon":"check","pts":["Costs nothing","Real Postgres SQL","Simple backups"]},"b":{"title":"Risky at scale","icon":"lock","pts":["Only ONE server can run","Up to 20 s of data lost on a crash","Grows with users, uses RAM"]},"foot":"The fix is already built in: set DATABASE_URL and Shukr switches to a managed Postgres. Do this before a big store launch."},
+ {"t":"check","q":"Which one setting moves Shukr to a managed database?","a":["DATABASE_URL","PGLITE_OFF","CHAT_MODEL"],"why":"With DATABASE_URL set, server.js uses a normal Postgres connection instead of PGlite."}
+]},
+"03-backend": {"title":"The Server","icon":"server","cards":[
+ {"t":"tech","h":"The server's main files","items":[
+   ["server.js","Entry point: database, logins, core routes, loads everything else"],
+   ["lib/security.js","Security headers, CSRF, rate limits, login lockout"],
+   ["lib/reminders.js","Push notifications and the 60-second reminder loop"],
+   ["lib/alim.js","The AI chat: streaming, tools, memory, voice"],
+   ["lib/monetize.js","Payments, subscriptions, ads, creator payouts"],
+   ["lib/pay-providers.js","Payment gateway adapters (PayHere today)"],
+   ["lib/features/*.js","32 plug-ins"]]},
+ {"t":"flow","h":"What happens when the server starts","steps":[
+   ["server","Create the web app","Add security headers and the JSON reader with size limits"],
+   ["stack","Open the database","DATABASE_URL set? Use Postgres. Otherwise download the snapshot and start PGlite"],
+   ["check","Create tables","Every CREATE TABLE IF NOT EXISTS runs (safe to repeat)"],
+   ["map","Load every plug-in","Each one gets ctx and registers its routes and timers"],
+   ["phone","Serve the app files","index.html, the bundle, data, icons"]],"tip":"While the database loads, logins answer '503 Database is starting'. That's why the first seconds after a deploy can fail."},
+ {"t":"text","h":"ctx: the shared toolbox","b":"Every plug-in receives one object called **ctx** containing:\n\n- **app**: add routes\n- **q**: run a database query\n- **auth**: check who's logged in\n- **pushUser**: send a notification\n- **todayFor(user)**: today's date in *that user's* time zone\n- **createCheckout / onPaid**: payments","tip":"A new feature is one new file that receives ctx. Nothing else changes."},
+ {"t":"check","q":"What is ctx?","a":["The toolbox passed to every plug-in","A database table","A CSS file"],"why":"Plug-ins cooperate through ctx without editing each other's files."},
+ {"t":"flow","h":"Logging in, safely","steps":[
+   ["lock","Password is hashed","Never stored as plain text"],
+   ["gem","Random session token","Only its hash is saved in the sessions table"],
+   ["phone","Sent as the 'sid' cookie","HttpOnly: page scripts can't read it. Secure: HTTPS only. SameSite: other sites can't use it"],
+   ["rocket","Native apps","Can send the same token as a 'Bearer' header instead"]]},
+ {"t":"tech","h":"The security layer","items":[
+   ["Content-Security-Policy","Blocks injected scripts"],
+   ["Frame blocking","Stops other sites embedding Shukr to trick clicks"],
+   ["CSRF origin check","Stops other websites posting on your behalf"],
+   ["Rate limits","Stops spam sign-ups and floods"],
+   ["Login lockout","Stops password guessing"]]},
+ {"t":"flow","h":"How a prayer reminder is sent","steps":[
+   ["phone","You allow notifications","The phone subscribes and the server stores it"],
+   ["timer","Every 60 seconds","The server loop calculates each user's prayer times"],
+   ["check","Is it Asr now?","Send once per day only (remembered in reminders_sent)"],
+   ["bolt","web-push","Goes through Google's or Apple's push service"],
+   ["moon","sw.js shows it","With 'Play adhan' and 'I prayed' buttons"]],"tip":"The adhan SOUND can't be in a web notification. That's the #1 reason for a native app."},
+ {"t":"text","h":"Alim, the AI","b":"- Calls the Roar AI gateway. The key lives **only on the server**\n- A cheap fast model by default\n- **Memory (RAG):** past facts become number vectors, and the closest ones are added to each prompt\n- **Tools:** Qur'an and hadith lookups from the bundled files, so quotes are real\n- **Safety:** crisis handling on the server, consent and a report button\n- **Cost guards:** call caps plus a $20/month budget"},
+ {"t":"check","q":"Why is the AI key only on the server?","a":["Anything on a phone can be extracted and abused","Phones can't store text","It's faster"],"why":"A leaked key could run up the AI bill."},
+ {"t":"flow","h":"Buying Premium","steps":[
+   ["phone","Tap Buy","POST /api/premium/subscribe"],
+   ["server","createCheckout","A 'pending' payment row plus signed form fields"],
+   ["gem","Pay on PayHere's page","The card never touches Shukr"],
+   ["check","PayHere calls back","The signature is verified, then the payment is marked 'paid'"],
+   ["crown","onPaid","The subscription row is added and Premium unlocks"]],"tip":"Switching gateways means one new adapter file and the PAY_PROVIDER setting."}
+]},
+"04-frontend": {"title":"The Phone Side","icon":"phone","cards":[
+ {"t":"tech","h":"The phone-side files","items":[
+   ["index.html","The ONLY page: boot guard plus the app container"],
+   ["js/app.js","Login screen, boot, route table"],
+   ["js/core.js","Shared toolbox: api(), state, icons, computeTimes"],
+   ["js/views-*.js","Big screen groups (daily, worship, Qur'an, Alim, feed...)"],
+   ["js/features/*.js","29 plug-in screens"],
+   ["app.bundle.js","The BUILT file phones actually load"],
+   ["sw.js + manifest","Make it an installable, offline app"]]},
+ {"t":"text","h":"A Single-Page App","b":"There's **one** HTML page. Moving between 'pages' never reloads. JavaScript swaps what's inside the app container.\n\nAddresses look like **#/prayer** or **#/quran/2**. The part after # is the **hash**, and changing it doesn't contact the server.","tip":"Deep links can't 404, and the service worker only has to cache one page."},
+ {"t":"flow","h":"How a screen opens","steps":[
+   ["route","You tap a link","The hash changes to #/tahajjud"],
+   ["map","Router","Looks it up in the route table, including every plug-in's routes"],
+   ["phone","View function runs","Draws the header and the empty screen"],
+   ["server","api('/tahajjud/me')","Fetches your data from the server"],
+   ["check","Fill in + attach taps","The screen is ready"]]},
+ {"t":"check","q":"What does changing #/prayer to #/quran do?","a":["Swaps the screen without reloading","Downloads a new page","Restarts the app"],"why":"The hash router swaps views inside the single page."},
+ {"t":"text","h":"api(): talking to the server","b":"Every screen uses one helper:\n\n- Sends JSON to /api/... with your login cookie\n- **401?** Log out and show the login screen\n- **Error?** Show it as a toast message\n- In a store build it adds **X-Shukr-Client: play** or **ios**, so the server applies store payment rules"},
+ {"t":"flow","h":"Why the bundle?","steps":[
+   ["stack","~60 source files","Modern JavaScript modules"],
+   ["bolt","esbuild","Merges and shrinks them into one file"],
+   ["phone","Safari 12 target","Rewrites modern syntax so older iPhones and Instagram/TikTok in-app browsers don't show a blank screen"],
+   ["star","?v= stamp","Forces phones to fetch the new bundle after each deploy"]]},
+ {"t":"tech","h":"The service worker's jobs","items":[
+   ["install","Pre-save the app shell and key data"],
+   ["activate","Delete old caches"],
+   ["fetch","Code: network-first. Big data: cache-first. /api: always network"],
+   ["push","Show the notification (adhan: Play / Dismiss)"],
+   ["notificationclick","'I prayed' logs the prayer straight from the notification"]]},
+ {"t":"split","h":"Two caching strategies","a":{"title":"Network-first","icon":"bolt","pts":["Try the internet first","Fall back to the saved copy","Used for code, so updates arrive"]},"b":{"title":"Cache-first","icon":"stack","pts":["Use the saved copy","Download only if missing","Used for big data (Qur'an...)"]},"foot":"To update cache-first data, its URL changes (?h=hash), so the phone sees it as a new file."},
+ {"t":"check","q":"Which strategy does Shukr use for its JavaScript?","a":["Network-first","Cache-first forever","No caching"],"why":"Network-first means new code reaches phones quickly but the app still works offline."},
+ {"t":"tech","h":"What the browser can and can't do","items":[
+   ["Location, compass, mic, camera, calls","Yes on iPhone and Android"],
+   ["Push notifications","Android yes. iPhone only after Add to Home Screen (iOS 16.4+)"],
+   ["Custom notification sound (adhan)","No, on either"],
+   ["Background audio when locked","Unreliable"],
+   ["Home-screen widgets, Siri","No"]],"tip":"The 'No' rows are exactly what a native app adds."}
+]},
+"05-walkthroughs": {"title":"Follow the Data","icon":"route","cards":[
+ {"t":"flow","h":"You tap 'Asr prayed'","steps":[
+   ["phone","Phone","api('/prayer', {prayer:'asr', status:'ontime'})"],
+   ["route","Internet","POST https://shukr-1467.roarai.app/api/prayer with your cookie"],
+   ["lock","Security","Same site? Rate limit OK? JSON?"],
+   ["check","auth()","Cookie to session to your user"],
+   ["stack","Save","Insert or update the row for (you, today, asr)"],
+   ["star","Reply","{ok:true}: the ring ticks, maybe a vibration"],
+   ["timer","Within 20 s","The snapshot copies it to S3"]]},
+ {"t":"check","q":"Which file on the server decides who you are?","a":["auth() reading the sid cookie","The service worker","The manifest"],"why":"auth() hashes the cookie token, finds the session and loads your user."},
+ {"t":"flow","h":"The Asr adhan notification","steps":[
+   ["phone","Earlier","You allowed reminders, so the phone's subscription was saved"],
+   ["timer","15:12","The server tick calculates your times: Asr = now"],
+   ["bolt","Send","web-push via Apple or Google"],
+   ["moon","Phone","sw.js shows 'Asr time' with Play adhan / Dismiss"],
+   ["check","Tap","The app opens and plays the adhan, or 'I prayed' logs it"]]},
+ {"t":"flow","h":"Asking Alim a question","steps":[
+   ["phone","Phone","POST /api/chat (answer streams back)"],
+   ["lock","Safety check","Crisis words get a fixed safe reply with resources"],
+   ["gem","Memory","Find your most relevant past notes"],
+   ["server","Build the prompt","Rules + your stats + memories + chat history"],
+   ["bolt","AI gateway","Streams the answer word by word"],
+   ["star","Afterwards","New facts are saved as memories"]]},
+ {"t":"flow","h":"Premium: web vs store app","steps":[
+   ["phone","On the website","Buy → PayHere → webhook → Premium unlocked"],
+   ["store","In a store app","api() adds X-Shukr-Client: play"],
+   ["lock","Server","Digital purchase from a store app? Refuse with 403"],
+   ["check","UI","Buy buttons are hidden. Users buy on the website, and Premium works in the app too"]]},
+ {"t":"check","q":"Why are Premium purchases blocked inside store apps?","a":["Store rules require their own billing for digital goods","Premium is broken there","To save memory"],"why":"Google and Apple require their billing (15–30% fee) for digital goods sold inside the app."}
+]},
+"06-build-test-deploy": {"title":"Build & Ship","icon":"rocket","cards":[
+ {"t":"flow","h":"From code to the live app","steps":[
+   ["book","Edit code","Source files in public/js and lib/"],
+   ["bolt","bash build.sh","Makes app.bundle.js and app.bundle.css"],
+   ["check","Run the tests","Automated tests, run one at a time"],
+   ["flag","Commit + push","To the private GitHub repo, and CI checks run"],
+   ["stack","Clean archive","No .env secrets, node_modules or uploads"],
+   ["server","Roar deploy","Upload, build the container, start node server.js"],
+   ["rocket","Live","Restores the database snapshot, then a health check"]]},
+ {"t":"check","q":"What must you run after editing a screen?","a":["bash build.sh","Nothing","npm start"],"why":"Phones load the bundle, not the source files, so without a build your change isn't served."},
+ {"t":"text","h":"A trap: no 'build' script","b":"Roar's server image runs **npm run build** if it exists, but it has no bash, so the deploy would fail.\n\nThe bundle is committed already built, and the script is called **build:bundle** instead."},
+ {"t":"text","h":"Secrets","b":"**.env.example** lists setting names only. Real values (AI key, storage keys, push keys, payment keys) live in **Roar → Environment**, never in git.\n\nThe GitHub check scans every push for leaked secrets."},
+ {"t":"text","h":"Updates are a superpower","b":"The next time a user opens the app, it fetches the new bundle (network-first). **No store review.**","tip":"Store wrappers that load the live site keep this superpower."},
+ {"t":"tech","h":"Backups: know your risk","items":[
+   ["Code","GitHub: off-site"],
+   ["Live database","S3, every 20 s: same bucket"],
+   ["Daily database","S3, 30 days: same bucket"],
+   ["Uploads","S3: same bucket"]],"tip":"Deleting the Roar app deletes the bucket. An off-site copy is still to do."},
+ {"t":"check","q":"Are user-data backups off-site today?","a":["No, they're in the same Roar bucket","Yes, in three clouds","Yes, on Google Drive"],"why":"Fixing this is one of the Step 0 tasks before a store launch."}
+]},
+"07-pwa-vs-native": {"title":"PWA vs App Store","icon":"store","cards":[
+ {"t":"text","h":"The honest answer","b":"**To work: no.** Shukr already installs, works offline, sends push and uses the mic, camera and location as a PWA.\n\n**To succeed at huge scale: yes, an app-store presence is close to required.** That means wrapping the web app, not rewriting it.","tip":"The deciders are discovery, trust, iPhone and the adhan, not speed or looks."},
+ {"t":"tech","h":"Where the PWA is great","items":[
+   ["Updates","Instant, no store review"],
+   ["Cost","$0 store fees, no commission on web payments"],
+   ["Links","Share a link and it opens"],
+   ["Android push","Reliable in Chrome"],
+   ["One codebase","One person can run it"]]},
+ {"t":"text","h":"Reason 1: discovery and trust","b":"People search for 'prayer times' and 'Qur'an' **inside the Play Store and App Store**. Muslim Pro, Athan, Pillars and Quran.com all live there. A PWA is invisible in that search.\n\nMany users believe a real app comes from the store, and store ratings are social proof.","tip":"'Downloads' are a store metric. 500M downloads needs the stores."},
+ {"t":"tech","h":"Reason 2: iPhone limits","items":[
+   ["No install prompt","Users must find Share → Add to Home Screen. Most never do"],
+   ["Push only after installing","Most iPhone users miss prayer reminders"],
+   ["Storage can be cleared","Offline data may vanish"],
+   ["Background audio limited","Adhan stops when locked"],
+   ["No widgets or Siri","No 'next prayer' on the lock screen"]]},
+ {"t":"check","q":"What must an iPhone user do before PWA push works?","a":["Safari Share → Add to Home Screen, then allow notifications","Nothing","Install Chrome"],"why":"Without that hidden step, iPhone users get no prayer reminders."},
+ {"t":"split","h":"Reason 3: the adhan","a":{"title":"Web push today","icon":"bolt","pts":["Default 'ding', no adhan sound","Needs the server and push service","Can be delayed by phone power saving"]},"b":{"title":"Native app","icon":"moon","pts":["Schedules a week of adhans ON the phone","Works offline, exact to the minute","Plays the adhan sound"]},"foot":"This is a functional gap, not cosmetic. It's the strongest product reason for native."},
+ {"t":"tech","h":"Costs of going native","items":[
+   ["Google Play","$25 once"],
+   ["Apple Developer","$99 per year (org needs a D-U-N-S number)"],
+   ["Mac for iOS builds","Not needed: cloud builds (Codemagic)"],
+   ["Store commission","15–30% on digital goods sold in the app"],
+   ["Apple review","Every release, 1–3 days. Rule 4.2 rejects 'just a website'"]]},
+ {"t":"options","h":"The four options","items":[
+   ["PWA only (today)","No effort, no stores, weak on iPhone","Fine for beta"],
+   ["Android TWA","1–2 days, Play Store, same features as the PWA","Do first"],
+   ["Capacitor (iOS + Android)","2–6 weeks, both stores, real adhan","Recommended"],
+   ["Full native rewrite","6–12+ months, 22,000 lines rewritten","Not worth it"]]},
+ {"t":"check","q":"What's the recommended path?","a":["Android TWA first, then Capacitor for both","Rewrite in Swift and Kotlin","Stay PWA forever"],"why":"Wrap the web app you already have and add native pieces where the web falls short."},
+ {"t":"text","h":"In one sentence","b":"**The web app is the product. The store apps are its distribution and its alarm clock.**"}
+]},
+"08-mobile-app-roadmap": {"title":"Road to the Stores","icon":"flag","cards":[
+ {"t":"flow","h":"Step 0: foundations first","steps":[
+   ["gem","Own domain","e.g. shukr.app. The Android app is locked to one domain"],
+   ["stack","Managed Postgres","Set DATABASE_URL and move the data once"],
+   ["lock","Off-site backups","Database and uploads"],
+   ["check","Deploy store-ready code","Legal pages, payment guard, AI consent, full account deletion"],
+   ["store","Developer accounts","Play $25, Apple $99/yr, id app.shukr forever"],
+   ["star","Store assets","Icon, screenshots, descriptions, privacy/support/deletion URLs, demo login"]]},
+ {"t":"flow","h":"Track 1: Android TWA","steps":[
+   ["store","Play Store app (~1 MB)","Package app.shukr"],
+   ["phone","Opens Chrome full-screen","At https://shukr.app/?client=play"],
+   ["lock","Checks assetlinks.json","The signing key matches, so the address bar is hidden"]],"tip":"Same features as the PWA. It adds Play Store search, ratings and trust."},
+ {"t":"flow","h":"TWA steps","steps":[
+   ["bolt","Install Bubblewrap","npm i -g @bubblewrap/cli"],
+   ["map","Set the domain","In store/android/twa-manifest.json"],
+   ["rocket","bubblewrap build","Makes the .aab file and a keystore (back it up!)"],
+   ["store","Play Console","Internal testing → upload"],
+   ["gem","Copy the SHA-256","Into Roar's TWA_SHA256 setting, then redeploy"],
+   ["check","Forms + review","Data safety, content rating 13+, then production"]]},
+ {"t":"check","q":"The Android app shows an address bar. Why?","a":["assetlinks.json doesn't match the signing key","The icon is wrong","No internet"],"why":"Copy the app signing SHA-256 from Play Console into TWA_SHA256 and redeploy."},
+ {"t":"flow","h":"Track 2: Capacitor","steps":[
+   ["phone","Native shell","Generated iOS and Android projects"],
+   ["book","WebView inside","Runs Shukr's index.html and app.bundle.js"],
+   ["bolt","Plugins","Local notifications, push, location, haptics, share, splash screen"],
+   ["star","Native extras","Home-screen widgets, adhan sound files"]]},
+ {"t":"split","h":"Bundle the files or load the site?","a":{"title":"Bundle in the app","icon":"stack","pts":["Works offline from the first launch","Safer for Apple review","Updates need a store release or a live-update service"]},"b":{"title":"Load the live site","icon":"route","pts":["Instant updates","Cookies just work","More risk of Apple's 'just a website' rejection"]},"foot":"Suggested: bundled on iOS (with live updates), either is fine on Android."},
+ {"t":"flow","h":"The killer feature: on-device adhan","steps":[
+   ["timer","On app open","Calculate the next 7 days with computeTimes() (already in core.js)"],
+   ["moon","Schedule","35 local notifications with the adhan sound"],
+   ["check","Re-run","On settings change, time-zone change and daily"]],"tip":"iPhone: max 64 pending and sound up to 30 s. Android: an 'Adhan' channel plus exact alarms."},
+ {"t":"tech","h":"More native pieces","items":[
+   ["Native push","FCM (Android) and APNs (iPhone) added next to web-push in pushUser()"],
+   ["Widgets","Next prayer and countdown on the home screen"],
+   ["Polish","Status bar, splash screen, haptics on dhikr, share sheet, deep links"],
+   ["In-app purchases (later)","RevenueCat → the same onPaid hook"]]},
+ {"t":"plan","h":"A realistic plan","items":[
+   ["Week 0","Domain, database, backups, accounts"],
+   ["Week 1","Android TWA live on Play"],
+   ["Weeks 2–3","Capacitor shell, login tokens, plugins"],
+   ["Weeks 3–4","On-device adhan and native push"],
+   ["Week 5","Widgets and deep links"],
+   ["Week 6","TestFlight, App Review; the Capacitor Android build replaces the TWA"]]}
+]},
+"11-launch-day": {"title":"Launch Day","icon":"rocket","cards":[
+ {"t":"flow","h":"Three doors, one house","steps":[
+   ["store","Play Store app (TWA)","Chrome full-screen"],
+   ["phone","App Store app (Capacitor)","Native shell + WebView"],
+   ["moon","Browser / installed PWA","Today's app"],
+   ["server","All open the same Shukr","Same server, same database, same accounts"]],"tip":"Fix the house once and every door sees the fix, with no store review for normal changes."},
+ {"t":"tech","h":"Decide before building","items":[
+   ["App id app.shukr","Can NEVER change after the first upload"],
+   ["Own domain","The Android app is locked to it"],
+   ["Managed database","One crash-proof database that can scale"],
+   ["Off-site backup","One delete shouldn't lose everything"],
+   ["Developer accounts","Terminus org: Play $25 once, Apple $99/yr"]]},
+ {"t":"check","q":"Which of these can never change after the first upload?","a":["The app id app.shukr","The icon","The description"],"why":"That's why it has no company name in it: it moves with the app."},
+ {"t":"flow","h":"Who owns the app","steps":[
+   ["store","Now","Published by Terminus's org accounts, paid through Terminus's payment gateway"],
+   ["flag","Later","You register your own business and accounts"],
+   ["route","App transfer","Google about 2 business days, Apple accept within 60 days"],
+   ["check","Users stay","They live on Shukr's server. Only settings change: LEGAL_ENTITY, SUPPORT_EMAIL, PAY_PROVIDER"]]},
+ {"t":"split","h":"The money rule","a":{"title":"Blocked in store apps","icon":"lock","pts":["Premium","Courses, coins, add-ons","Bought on the website instead"]},"b":{"title":"Allowed","icon":"check","pts":["Freelance orders","Scholar consultations","Real-world services via the gateway"]},"foot":"Already built: store apps send X-Shukr-Client, the server refuses digital purchases and the buy buttons hide."},
+ {"t":"tech","h":"What the stores ask for","items":[
+   ["Privacy policy","/privacy"],
+   ["Account deletion","In the app + /delete-account"],
+   ["Support, terms","/support, /terms"],
+   ["Data safety","Name, email, location, content, audio, purchases, diagnostics. Not sold"],
+   ["Generative AI","Consent before first use, answers can be reported"],
+   ["User content","Report, block, filter, admin queue"],
+   ["Age rating","13+ (Apple may say 16+)"],
+   ["Reviewer login","A demo account in the notes"]]},
+ {"t":"check","q":"Where do users buy Premium if they use the Play Store app?","a":["On the website; Premium then works in the app","Inside the app via PayHere","They can't buy it"],"why":"Same account everywhere, so a web purchase unlocks Premium in the store apps too."},
+ {"t":"plan","h":"Launch order","items":[
+   ["1","Domain, Postgres, backups, accounts"],
+   ["2","Android TWA → internal testing → production"],
+   ["3","Capacitor iOS + Android with on-device adhan, push, widgets"],
+   ["4","TestFlight → App Review. The Capacitor Android build replaces the TWA as a normal update"]]}
+]}
+}
